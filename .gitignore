@@ -1,0 +1,11 @@
+*.class
+*.pyc
+__pycache__/
+*.aux
+*.blg
+/hadoop_paper.log
+/work/*.tgz*
+/work/*.parquet
+/work/wsl/
+/work/arrow*/
+*.vhdx

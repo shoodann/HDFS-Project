@@ -1,0 +1,716 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 704/704   #P:20
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+ DataXceiver for-8334    [008] .....  2302.797084: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.797135: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.797149: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=64290816 count=65536
+ DataXceiver for-8334    [008] .....  2302.797155: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=15696 nr=0 i0=122 f0=0x1000000002012c i1=123 f1=0x1000000002012c i2=2 f2=0xffffbf584485bbc8 i3=140870897421516 f3=0x480a75c085001f0f i4=0 f4=0x0 i5=18446672984560482992 f5=0xffffa0c568702b00 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454023936 f7=0xffffbf584485bab0 i8=4294967296 f8=0x0 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=16766227090869045064 f13=0x8553f16992058b65 i14=130706289517632 f14=0xffffa0c4fd138a48
+ DataXceiver for-8334    [008] .....  2302.797201: block_bio_queue: 254,0 RA 617088 + 128 [DataXceiver for]
+ DataXceiver for-8334    [008] .....  2302.797209: batch: (filemap_get_pages+0x118/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=15696 nr=1 i0=15696 f0=0x10000000020021 i1=123 f1=0x1000000002012c i2=2 f2=0xffffbf584485bbc8 i3=140870897421516 f3=0x480a75c085001f0f i4=0 f4=0x0 i5=18446672984560482992 f5=0xffffa0c568702b00 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454023936 f7=0xffffbf584485bab0 i8=4294967296 f8=0x0 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=16766227090869045064 f13=0x8553f16992058b65 i14=130706289517632 f14=0xffffa0c4fd138a48
+   kworker/u40:2-117     [014] .....  2302.816048: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.816059: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.816060: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.816061: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.816062: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.816064: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.816065: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.816066: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.816067: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.816068: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.816069: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.816070: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.816071: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.816072: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.816073: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.816074: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+    ksoftirqd/14-52      [014] ..s..  2302.816080: block_bio_complete: 254,0 RA 617088 + 128 [0]
+ DataXceiver for-8334    [008] .....  2302.816095: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=15696 nr=15 i0=15696 f0=0x10000000020028 i1=15697 f1=0x10000000020028 i2=15698 f2=0x10000000020028 i3=15699 f3=0x10000000020028 i4=15700 f4=0x10000000020028 i5=15701 f5=0x10000000020028 i6=15702 f6=0x10000000020028 i7=15703 f7=0x10000000020028 i8=15704 f8=0x10000000020028 i9=15705 f9=0x10000000020028 i10=15706 f10=0x10000000020028 i11=15707 f11=0x10000000020028 i12=15708 f12=0x10000000020028 i13=15709 f13=0x10000000020028 i14=15710 f14=0x10000000020028
+ DataXceiver for-8334    [008] .....  2302.816096: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.816098: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=64352256 count=4096
+ DataXceiver for-8334    [008] .....  2302.816099: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=15711 nr=1 i0=15711 f0=0x10000000020028 i1=15697 f1=0x1000000002002c i2=15698 f2=0x1000000002002c i3=15699 f3=0x1000000002002c i4=15700 f4=0x1000000002002c i5=15701 f5=0x1000000002002c i6=15702 f6=0x1000000002002c i7=15703 f7=0x1000000002002c i8=15704 f8=0x1000000002002c i9=15705 f9=0x1000000002002c i10=15706 f10=0x1000000002002c i11=15707 f11=0x1000000002002c i12=15708 f12=0x1000000002002c i13=15709 f13=0x1000000002002c i14=15710 f14=0x1000000002002c
+ DataXceiver for-8334    [008] .....  2302.816099: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.816582: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.816616: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.816625: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=64356352 count=65536
+ DataXceiver for-8334    [008] .....  2302.816632: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=15712 nr=0 i0=122 f0=0x1000000002012c i1=123 f1=0x1000000002012c i2=18446639367474101440 f2=0x100007f0100007f i3=18446639365743490048 f3=0xffffbf584485ba70 i4=8742657464504464 f4=0x415d415c41e88944 i5=18446672984560482792 f5=0xffffa0c568703900 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454027520 f7=0xffffbf584485b9e8 i8=18446672984560483200 f8=0xffffbf584485bb10 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=130706289517632 f13=0x0 i14=1362503723831463888 f14=0xffffe3c0c748b9eb
+ DataXceiver for-8334    [008] .....  2302.816675: block_bio_queue: 254,0 RA 617216 + 128 [DataXceiver for]
+ DataXceiver for-8334    [008] .....  2302.816683: batch: (filemap_get_pages+0x118/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=15712 nr=1 i0=15712 f0=0x10000000020021 i1=123 f1=0x1000000002012c i2=18446639367474101440 f2=0x100007f0100007f i3=18446639365743490048 f3=0xffffbf584485ba70 i4=8742657464504464 f4=0x415d415c41e88944 i5=18446672984560482792 f5=0xffffa0c568703900 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454027520 f7=0xffffbf584485b9e8 i8=18446672984560483200 f8=0xffffbf584485bb10 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=130706289517632 f13=0x0 i14=1362503723831463888 f14=0xffffe3c0c748b9eb
+   kworker/u40:2-117     [014] .....  2302.832095: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.832097: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.832098: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.832099: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.832100: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.832101: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.832103: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.832104: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.832105: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.832106: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.832107: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.832108: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.832109: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.832111: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.832112: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.832113: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+    ksoftirqd/14-52      [014] ..s..  2302.832118: block_bio_complete: 254,0 RA 617216 + 128 [0]
+ DataXceiver for-8334    [008] .....  2302.832133: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=15712 nr=15 i0=15712 f0=0x10000000020028 i1=15713 f1=0x10000000020028 i2=15714 f2=0x10000000020028 i3=15715 f3=0x10000000020028 i4=15716 f4=0x10000000020028 i5=15717 f5=0x10000000020028 i6=15718 f6=0x10000000020028 i7=15719 f7=0x10000000020028 i8=15720 f8=0x10000000020028 i9=15721 f9=0x10000000020028 i10=15722 f10=0x10000000020028 i11=15723 f11=0x10000000020028 i12=15724 f12=0x10000000020028 i13=15725 f13=0x10000000020028 i14=15726 f14=0x10000000020028
+ DataXceiver for-8334    [008] .....  2302.832133: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.832135: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=64417792 count=4096
+ DataXceiver for-8334    [008] .....  2302.832135: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=15727 nr=1 i0=15727 f0=0x10000000020028 i1=15713 f1=0x1000000002002c i2=15714 f2=0x1000000002002c i3=15715 f3=0x1000000002002c i4=15716 f4=0x1000000002002c i5=15717 f5=0x1000000002002c i6=15718 f6=0x1000000002002c i7=15719 f7=0x1000000002002c i8=15720 f8=0x1000000002002c i9=15721 f9=0x1000000002002c i10=15722 f10=0x1000000002002c i11=15723 f11=0x1000000002002c i12=15724 f12=0x1000000002002c i13=15725 f13=0x1000000002002c i14=15726 f14=0x1000000002002c
+ DataXceiver for-8334    [008] .....  2302.832135: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.832624: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.832660: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.832671: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48037888 count=65536
+ DataXceiver for-8334    [008] .....  2302.832677: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11728 nr=0 i0=91 f0=0x1000000002012c i1=92 f1=0x1000000002012c i2=5017138137921 f2=0x8d4800000001b841 i3=14757395218443354460 f3=0xf2e083c019d8f748 i4=0 f4=0xffffa0c548d05b68 i5=18446672984560483024 f5=0xffffa0c568703c00 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454028288 f7=0xffffbf584485bad0 i8=4971974001158131632 f8=0xd47d83fffffefde9 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=15725 f13=0x1000000002002c i14=0 f14=0x0
+ DataXceiver for-8334    [008] .....  2302.832690: block_bio_queue: 254,0 RA 585344 + 128 [DataXceiver for]
+ DataXceiver for-8334    [008] .....  2302.832697: batch: (filemap_get_pages+0x118/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11728 nr=1 i0=11728 f0=0x10000000020021 i1=92 f1=0x1000000002012c i2=5017138137921 f2=0x8d4800000001b841 i3=14757395218443354460 f3=0xf2e083c019d8f748 i4=0 f4=0xffffa0c548d05b68 i5=18446672984560483024 f5=0xffffa0c568703c00 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454028288 f7=0xffffbf584485bad0 i8=4971974001158131632 f8=0xd47d83fffffefde9 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=15725 f13=0x1000000002002c i14=0 f14=0x0
+   kworker/u40:2-117     [014] .....  2302.848107: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.848111: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.848113: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.848115: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.848117: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.848119: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.848121: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.848123: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.848124: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.848126: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.848128: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.848130: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.848132: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.848134: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.848136: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.848137: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+    ksoftirqd/14-52      [014] ..s..  2302.848145: block_bio_complete: 254,0 RA 585344 + 128 [0]
+ DataXceiver for-8334    [008] .....  2302.848170: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11728 nr=15 i0=11728 f0=0x10000000020028 i1=11729 f1=0x10000000020028 i2=11730 f2=0x10000000020028 i3=11731 f3=0x10000000020028 i4=11732 f4=0x10000000020028 i5=11733 f5=0x10000000020028 i6=11734 f6=0x10000000020028 i7=11735 f7=0x10000000020028 i8=11736 f8=0x10000000020028 i9=11737 f9=0x10000000020028 i10=11738 f10=0x10000000020028 i11=11739 f11=0x10000000020028 i12=11740 f12=0x10000000020028 i13=11741 f13=0x10000000020028 i14=11742 f14=0x10000000020028
+ DataXceiver for-8334    [008] .....  2302.848170: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.848172: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48099328 count=4096
+ DataXceiver for-8334    [008] .....  2302.848173: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11743 nr=1 i0=11743 f0=0x10000000020028 i1=11729 f1=0x1000000002002c i2=11730 f2=0x1000000002002c i3=11731 f3=0x1000000002002c i4=11732 f4=0x1000000002002c i5=11733 f5=0x1000000002002c i6=11734 f6=0x1000000002002c i7=11735 f7=0x1000000002002c i8=11736 f8=0x1000000002002c i9=11737 f9=0x1000000002002c i10=11738 f10=0x1000000002002c i11=11739 f11=0x1000000002002c i12=11740 f12=0x1000000002002c i13=11741 f13=0x1000000002002c i14=11742 f14=0x1000000002002c
+ DataXceiver for-8334    [008] .....  2302.848173: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.848793: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.848827: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.848837: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48103424 count=65536
+ DataXceiver for-8334    [008] .....  2302.848843: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11744 nr=0 i0=91 f0=0x1000000002012c i1=92 f1=0x1000000002012c i2=18446639367923456704 f2=0xffffa0c548d05aa8 i3=4294967296 f3=0x0 i4=0 f4=0x1 i5=18446672984560483088 f5=0xffffa0c568703200 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454025728 f7=0xffffbf584485bb10 i8=16766227090869045064 f8=0x8553f16992058b65 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=70385924046848 f13=0xffffa0c568702b00 i14=18446639367474101440 f14=0x100007f0100007f
+ DataXceiver for-8334    [008] .....  2302.848861: block_bio_queue: 254,0 RA 585472 + 128 [DataXceiver for]
+ DataXceiver for-8334    [008] .....  2302.848867: batch: (filemap_get_pages+0x118/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11744 nr=1 i0=11744 f0=0x10000000020021 i1=92 f1=0x1000000002012c i2=18446639367923456704 f2=0xffffa0c548d05aa8 i3=4294967296 f3=0x0 i4=0 f4=0x1 i5=18446672984560483088 f5=0xffffa0c568703200 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454025728 f7=0xffffbf584485bb10 i8=16766227090869045064 f8=0x8553f16992058b65 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=70385924046848 f13=0xffffa0c568702b00 i14=18446639367474101440 f14=0x100007f0100007f
+   kworker/u40:2-117     [014] .....  2302.864144: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.864146: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.864147: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.864148: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.864150: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.864151: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.864152: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.864153: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.864154: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.864155: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.864156: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.864157: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.864158: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.864160: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.864161: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.864162: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+    ksoftirqd/14-52      [014] ..s..  2302.864166: block_bio_complete: 254,0 RA 585472 + 128 [0]
+ DataXceiver for-8334    [008] .....  2302.864195: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11744 nr=15 i0=11744 f0=0x10000000020028 i1=11745 f1=0x10000000020028 i2=11746 f2=0x10000000020028 i3=11747 f3=0x10000000020028 i4=11748 f4=0x10000000020028 i5=11749 f5=0x10000000020028 i6=11750 f6=0x10000000020028 i7=11751 f7=0x10000000020028 i8=11752 f8=0x10000000020028 i9=11753 f9=0x10000000020028 i10=11754 f10=0x10000000020028 i11=11755 f11=0x10000000020028 i12=11756 f12=0x10000000020028 i13=11757 f13=0x10000000020028 i14=11758 f14=0x10000000020028
+ DataXceiver for-8334    [008] .....  2302.864195: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.864197: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48164864 count=4096
+ DataXceiver for-8334    [008] .....  2302.864198: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11759 nr=1 i0=11759 f0=0x10000000020028 i1=11745 f1=0x1000000002002c i2=11746 f2=0x1000000002002c i3=11747 f3=0x1000000002002c i4=11748 f4=0x1000000002002c i5=11749 f5=0x1000000002002c i6=11750 f6=0x1000000002002c i7=11751 f7=0x1000000002002c i8=11752 f8=0x1000000002002c i9=11753 f9=0x1000000002002c i10=11754 f10=0x1000000002002c i11=11755 f11=0x1000000002002c i12=11756 f12=0x1000000002002c i13=11757 f13=0x1000000002002c i14=11758 f14=0x1000000002002c
+ DataXceiver for-8334    [008] .....  2302.864198: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.864744: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.864778: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.864789: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48168960 count=65536
+ DataXceiver for-8334    [008] .....  2302.864795: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11760 nr=0 i0=91 f0=0x1000000002012c i1=92 f1=0x1000000002012c i2=8742657464504464 f2=0x415d415c41e88944 i3=18446672984560482960 f3=0x0 i4=11748 f4=0x1000000002002c i5=18446672984560483120 f5=0xffffa0c568703a00 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454027776 f7=0xffffbf584485bb30 i8=1073741824000 f8=0xffffffffae263a80 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=0 f13=0x3e8000b41ed i14=11758 f14=0x1000000002002c
+ DataXceiver for-8334    [008] .....  2302.864818: block_bio_queue: 254,0 RA 585600 + 256 [DataXceiver for]
+ DataXceiver for-8334    [008] .....  2302.864825: batch: (filemap_get_pages+0x118/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11760 nr=1 i0=11760 f0=0x10000000020021 i1=92 f1=0x1000000002012c i2=8742657464504464 f2=0x415d415c41e88944 i3=18446672984560482960 f3=0x0 i4=11748 f4=0x1000000002002c i5=18446672984560483120 f5=0xffffa0c568703a00 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454027776 f7=0xffffbf584485bb30 i8=1073741824000 f8=0xffffffffae263a80 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=0 f13=0x3e8000b41ed i14=11758 f14=0x1000000002002c
+   kworker/u40:2-117     [014] .....  2302.880151: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880154: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880155: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880156: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880157: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880158: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880159: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880160: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880161: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880162: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880164: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880165: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880166: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880167: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880168: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880169: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880170: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880171: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880172: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880174: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880175: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880176: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880177: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880178: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880179: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880180: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880181: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880182: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880183: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880184: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880185: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.880186: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+    ksoftirqd/14-52      [014] ..s..  2302.880190: block_bio_complete: 254,0 RA 585600 + 256 [0]
+ DataXceiver for-8334    [008] .....  2302.880220: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11760 nr=15 i0=11760 f0=0x10000000020028 i1=11761 f1=0x10000000020028 i2=11762 f2=0x10000000020028 i3=11763 f3=0x10000000020028 i4=11764 f4=0x10000000020028 i5=11765 f5=0x10000000020028 i6=11766 f6=0x10000000020028 i7=11767 f7=0x10000000020028 i8=11768 f8=0x10000000020028 i9=11769 f9=0x10000000020028 i10=11770 f10=0x10000000020028 i11=11771 f11=0x10000000020028 i12=11772 f12=0x10000000020028 i13=11773 f13=0x10000000020028 i14=11774 f14=0x10000000020028
+ DataXceiver for-8334    [008] .....  2302.880221: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.880222: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48230400 count=4096
+ DataXceiver for-8334    [008] .....  2302.880223: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11775 nr=1 i0=11775 f0=0x10000000020028 i1=11761 f1=0x1000000002002c i2=11762 f2=0x1000000002002c i3=11763 f3=0x1000000002002c i4=11764 f4=0x1000000002002c i5=11765 f5=0x1000000002002c i6=11766 f6=0x1000000002002c i7=11767 f7=0x1000000002002c i8=11768 f8=0x1000000002002c i9=11769 f9=0x1000000002002c i10=11770 f10=0x1000000002002c i11=11771 f11=0x1000000002002c i12=11772 f12=0x1000000002002c i13=11773 f13=0x1000000002002c i14=11774 f14=0x1000000002002c
+ DataXceiver for-8334    [008] .....  2302.880223: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.880864: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.880903: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.880913: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45088768 count=65536
+ DataXceiver for-8334    [008] .....  2302.880919: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11008 nr=0 i0=86 f0=0x1000000002012c i1=87 f1=0x1000000002012c i2=1362503723831463888 f2=0xffffe3c0c748b9eb i3=18446744072317535671 f3=0xffffbf584485bd18 i4=9439548293599528075 f4=0x300ec3f7241c8b49 i5=18446672984560482672 f5=0xffffa0c568702000 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454021120 f7=0xffffbf584485b970 i8=3834596516940296494 f8=0x450a0515c0808010 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=11773 f13=0x1000000002002c i14=18446744072307846290 f14=0xffffbf584485bba0
+ DataXceiver for-8334    [008] .....  2302.880933: block_bio_queue: 254,0 RA 579584 + 128 [DataXceiver for]
+ DataXceiver for-8334    [008] .....  2302.880939: batch: (filemap_get_pages+0x118/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11008 nr=1 i0=11008 f0=0x10000000020021 i1=87 f1=0x1000000002012c i2=1362503723831463888 f2=0xffffe3c0c748b9eb i3=18446744072317535671 f3=0xffffbf584485bd18 i4=9439548293599528075 f4=0x300ec3f7241c8b49 i5=18446672984560482672 f5=0xffffa0c568702000 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454021120 f7=0xffffbf584485b970 i8=3834596516940296494 f8=0x450a0515c0808010 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=11773 f13=0x1000000002002c i14=18446744072307846290 f14=0xffffbf584485bba0
+   kworker/u40:2-117     [014] .....  2302.900107: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.900109: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.900110: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.900111: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.900112: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.900113: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.900114: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.900116: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.900117: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.900118: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.900119: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.900120: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.900121: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.900122: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.900123: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.900124: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+    ksoftirqd/14-52      [014] ..s..  2302.900128: block_bio_complete: 254,0 RA 579584 + 128 [0]
+ DataXceiver for-8334    [008] .....  2302.900158: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11008 nr=15 i0=11008 f0=0x10000000020028 i1=11009 f1=0x10000000020028 i2=11010 f2=0x10000000020028 i3=11011 f3=0x10000000020028 i4=11012 f4=0x10000000020028 i5=11013 f5=0x10000000020028 i6=11014 f6=0x10000000020028 i7=11015 f7=0x10000000020028 i8=11016 f8=0x10000000020028 i9=11017 f9=0x10000000020028 i10=11018 f10=0x10000000020028 i11=11019 f11=0x10000000020028 i12=11020 f12=0x10000000020028 i13=11021 f13=0x10000000020028 i14=11022 f14=0x10000000020028
+ DataXceiver for-8334    [008] .....  2302.900158: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.900160: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45150208 count=4096
+ DataXceiver for-8334    [008] .....  2302.900160: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11023 nr=1 i0=11023 f0=0x10000000020028 i1=11009 f1=0x1000000002002c i2=11010 f2=0x1000000002002c i3=11011 f3=0x1000000002002c i4=11012 f4=0x1000000002002c i5=11013 f5=0x1000000002002c i6=11014 f6=0x1000000002002c i7=11015 f7=0x1000000002002c i8=11016 f8=0x1000000002002c i9=11017 f9=0x1000000002002c i10=11018 f10=0x1000000002002c i11=11019 f11=0x1000000002002c i12=11020 f12=0x1000000002002c i13=11021 f13=0x1000000002002c i14=11022 f14=0x1000000002002c
+ DataXceiver for-8334    [008] .....  2302.900160: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.900679: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.900709: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.900718: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45154304 count=65536
+ DataXceiver for-8334    [008] .....  2302.900724: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11024 nr=0 i0=86 f0=0x1000000002012c i1=87 f1=0x1000000002012c i2=18446672984560483576 f2=0xffffbf584485bcc8 i3=6071227514603784534 f3=0x1f0fccccccccc35d i4=18446672984560483832 f4=0xffffbf584485bcd8 i5=18446672984560483256 f5=0xffffa0c568702b00 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454023936 f7=0xffffbf584485bbb8 i8=18446639366652791368 f8=0xffffbf584485bd20 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=8742657464504464 f13=0x415d415c41e88944 i14=130706289517632 f14=0xffffa0c4fd138a48
+ DataXceiver for-8334    [008] .....  2302.900740: block_bio_queue: 254,0 RA 579712 + 128 [DataXceiver for]
+ DataXceiver for-8334    [008] .....  2302.900746: batch: (filemap_get_pages+0x118/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11024 nr=1 i0=11024 f0=0x10000000020021 i1=87 f1=0x1000000002012c i2=18446672984560483576 f2=0xffffbf584485bcc8 i3=6071227514603784534 f3=0x1f0fccccccccc35d i4=18446672984560483832 f4=0xffffbf584485bcd8 i5=18446672984560483256 f5=0xffffa0c568702b00 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454023936 f7=0xffffbf584485bbb8 i8=18446639366652791368 f8=0xffffbf584485bd20 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=8742657464504464 f13=0x415d415c41e88944 i14=130706289517632 f14=0xffffa0c4fd138a48
+   kworker/u40:2-117     [014] .....  2302.920093: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.920097: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.920099: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.920101: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.920103: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.920105: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.920107: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.920109: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.920111: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.920113: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.920115: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.920117: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.920119: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.920121: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.920123: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.920124: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+    ksoftirqd/14-52      [014] ..s..  2302.920134: block_bio_complete: 254,0 RA 579712 + 128 [0]
+ DataXceiver for-8334    [008] .....  2302.920171: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11024 nr=15 i0=11024 f0=0x10000000020028 i1=11025 f1=0x10000000020028 i2=11026 f2=0x10000000020028 i3=11027 f3=0x10000000020028 i4=11028 f4=0x10000000020028 i5=11029 f5=0x10000000020028 i6=11030 f6=0x10000000020028 i7=11031 f7=0x10000000020028 i8=11032 f8=0x10000000020028 i9=11033 f9=0x10000000020028 i10=11034 f10=0x10000000020028 i11=11035 f11=0x10000000020028 i12=11036 f12=0x10000000020028 i13=11037 f13=0x10000000020028 i14=11038 f14=0x10000000020028
+ DataXceiver for-8334    [008] .....  2302.920172: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.920176: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45215744 count=4096
+ DataXceiver for-8334    [008] .....  2302.920177: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11039 nr=1 i0=11039 f0=0x10000000020028 i1=11025 f1=0x1000000002002c i2=11026 f2=0x1000000002002c i3=11027 f3=0x1000000002002c i4=11028 f4=0x1000000002002c i5=11029 f5=0x1000000002002c i6=11030 f6=0x1000000002002c i7=11031 f7=0x1000000002002c i8=11032 f8=0x1000000002002c i9=11033 f9=0x1000000002002c i10=11034 f10=0x1000000002002c i11=11035 f11=0x1000000002002c i12=11036 f12=0x1000000002002c i13=11037 f13=0x1000000002002c i14=11038 f14=0x1000000002002c
+ DataXceiver for-8334    [008] .....  2302.920178: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.921016: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.921125: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.921160: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45219840 count=65536
+ DataXceiver for-8334    [008] .....  2302.921175: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11040 nr=0 i0=86 f0=0x1000000002012c i1=87 f1=0x1000000002012c i2=6071227514603784534 f2=0x1f0fccccccccc35d i3=18446672984560483168 f3=0xffffbf584485ba40 i4=16766227090869045064 f4=0x8553f16992058b65 i5=18446672984560483024 f5=0xffffa0c568703c00 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454028288 f7=0xffffbf584485bad0 i8=5212072144894103546 f8=0xccccccc35d5c415b i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=18446672984560483312 f13=0xffffa0c568702000 i14=4709711173715492851 f14=0x8d484c75db85c031
+ DataXceiver for-8334    [008] .....  2302.921291: block_bio_queue: 254,0 RA 579840 + 256 [DataXceiver for]
+ DataXceiver for-8334    [008] .....  2302.921311: batch: (filemap_get_pages+0x118/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11040 nr=1 i0=11040 f0=0x10000000020021 i1=87 f1=0x1000000002012c i2=6071227514603784534 f2=0x1f0fccccccccc35d i3=18446672984560483168 f3=0xffffbf584485ba40 i4=16766227090869045064 f4=0x8553f16992058b65 i5=18446672984560483024 f5=0xffffa0c568703c00 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454028288 f7=0xffffbf584485bad0 i8=5212072144894103546 f8=0xccccccc35d5c415b i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=18446672984560483312 f13=0xffffa0c568702000 i14=4709711173715492851 f14=0x8d484c75db85c031
+   kworker/u40:2-117     [014] .....  2302.940076: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940080: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940082: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940084: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940086: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940088: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940090: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940092: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940094: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940096: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940098: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940100: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940102: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940104: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940105: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940107: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940109: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940111: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940113: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940115: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940117: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940119: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940120: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940122: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940124: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940126: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940128: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940130: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940131: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940133: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940135: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.940137: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+    ksoftirqd/14-52      [014] ..s..  2302.940147: block_bio_complete: 254,0 RA 579840 + 256 [0]
+ DataXceiver for-8334    [008] .....  2302.940213: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11040 nr=15 i0=11040 f0=0x10000000020028 i1=11041 f1=0x10000000020028 i2=11042 f2=0x10000000020028 i3=11043 f3=0x10000000020028 i4=11044 f4=0x10000000020028 i5=11045 f5=0x10000000020028 i6=11046 f6=0x10000000020028 i7=11047 f7=0x10000000020028 i8=11048 f8=0x10000000020028 i9=11049 f9=0x10000000020028 i10=11050 f10=0x10000000020028 i11=11051 f11=0x10000000020028 i12=11052 f12=0x10000000020028 i13=11053 f13=0x10000000020028 i14=11054 f14=0x10000000020028
+ DataXceiver for-8334    [008] .....  2302.940214: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.940218: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45281280 count=4096
+ DataXceiver for-8334    [008] .....  2302.940219: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11055 nr=1 i0=11055 f0=0x10000000020028 i1=11041 f1=0x1000000002002c i2=11042 f2=0x1000000002002c i3=11043 f3=0x1000000002002c i4=11044 f4=0x1000000002002c i5=11045 f5=0x1000000002002c i6=11046 f6=0x1000000002002c i7=11047 f7=0x1000000002002c i8=11048 f8=0x1000000002002c i9=11049 f9=0x1000000002002c i10=11050 f10=0x1000000002002c i11=11051 f11=0x1000000002002c i12=11052 f12=0x1000000002002c i13=11053 f13=0x1000000002002c i14=11054 f14=0x1000000002002c
+ DataXceiver for-8334    [008] .....  2302.940219: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.941080: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.941176: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.941204: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45285376 count=65536
+ DataXceiver for-8334    [008] .....  2302.941206: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11056 nr=15 i0=11056 f0=0x10000000020028 i1=11057 f1=0x10000000020028 i2=11058 f2=0x10000000020028 i3=11059 f3=0x10000000020028 i4=11060 f4=0x10000000020028 i5=11061 f5=0x10000000020028 i6=11062 f6=0x10000000020028 i7=11063 f7=0x10000000020028 i8=11064 f8=0x10000000020028 i9=11065 f9=0x10000000020028 i10=11066 f10=0x10000000020028 i11=11067 f11=0x10000000020028 i12=11068 f12=0x10000000020028 i13=11069 f13=0x10000000020028 i14=11070 f14=0x10000000020028
+ DataXceiver for-8334    [008] .....  2302.941207: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.941209: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45346816 count=4096
+ DataXceiver for-8334    [008] .....  2302.941210: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11071 nr=1 i0=11071 f0=0x10000000060028 i1=11057 f1=0x1000000002002c i2=11058 f2=0x1000000002002c i3=11059 f3=0x1000000002002c i4=11060 f4=0x1000000002002c i5=11061 f5=0x1000000002002c i6=11062 f6=0x1000000002002c i7=11063 f7=0x1000000002002c i8=11064 f8=0x1000000002002c i9=11065 f9=0x1000000002002c i10=11066 f10=0x1000000002002c i11=11067 f11=0x1000000002002c i12=11068 f12=0x1000000002002c i13=11069 f13=0x1000000002002c i14=11070 f14=0x1000000002002c
+ DataXceiver for-8334    [008] .....  2302.941222: block_bio_queue: 254,0 RA 580096 + 32 [DataXceiver for]
+ DataXceiver for-8334    [008] .....  2302.941225: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.941953: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.942045: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.942071: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45350912 count=65536
+ DataXceiver for-8334    [008] .....  2302.942082: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11072 nr=1 i0=11072 f0=0x10000000060001 i1=87 f1=0x1000000002012c i2=4294967301 f2=0xffffbf584485bd30 i3=6316563532703924224 f3=0x2010015d0808010 i4=18446672984560467968 f4=0x0 i5=18446672984560482728 f5=0xffffa0c568703900 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454027520 f7=0xffffbf584485b9a8 i8=5037276191507802367 f8=0x44f98944ffa8424c i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=4096 f13=0x318bd94af54f2f00 i14=6071227514603784534 f14=0x1f0fccccccccc35d
+ DataXceiver for-8334    [008] .....  2302.942116: block_bio_queue: 254,0 RA 580128 + 256 [DataXceiver for]
+   kworker/u40:2-117     [014] .....  2302.956082: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956086: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956088: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956090: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956094: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956096: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956098: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956100: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956102: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956104: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956106: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956107: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956109: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956111: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956113: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956114: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956116: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956118: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956120: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956122: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956123: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956125: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956127: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956129: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956131: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956132: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956134: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956136: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956138: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956140: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956142: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956143: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956145: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956147: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956149: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.956151: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+    ksoftirqd/14-52      [014] ..s..  2302.956156: block_bio_complete: 254,0 RA 580096 + 32 [0]
+    ksoftirqd/14-52      [014] ..s..  2302.956177: block_bio_complete: 254,0 RA 580128 + 256 [0]
+ DataXceiver for-8334    [008] .....  2302.956195: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11072 nr=5 i0=11072 f0=0x10000000020028 i1=11073 f1=0x10000000020028 i2=11074 f2=0x10000000020028 i3=11075 f3=0x10000000020028 i4=11076 f4=0x10000000060028 i5=18446672984560482728 f5=0xffffa0c568703900 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454027520 f7=0xffffbf584485b9a8 i8=5037276191507802367 f8=0x44f98944ffa8424c i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=4096 f13=0x318bd94af54f2f00 i14=6071227514603784534 f14=0x1f0fccccccccc35d
+ DataXceiver for-8334    [008] .....  2302.956226: block_bio_queue: 254,0 RA 580384 + 256 [DataXceiver for]
+ DataXceiver for-8334    [008] .....  2302.956229: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.956231: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45371392 count=45056
+ DataXceiver for-8334    [008] .....  2302.956236: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11077 nr=11 i0=11077 f0=0x10000000020028 i1=11078 f1=0x10000000020028 i2=11079 f2=0x10000000020028 i3=11080 f3=0x10000000020028 i4=11081 f4=0x10000000020028 i5=11082 f5=0x10000000020028 i6=11083 f6=0x10000000020028 i7=11084 f7=0x10000000020028 i8=11085 f8=0x10000000020028 i9=11086 f9=0x10000000020028 i10=11087 f10=0x10000000020028 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=4096 f13=0x318bd94af54f2f00 i14=6071227514603784534 f14=0x1f0fccccccccc35d
+ DataXceiver for-8334    [008] .....  2302.956236: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.956882: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.956980: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.957005: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45416448 count=65536
+ DataXceiver for-8334    [008] .....  2302.957007: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11088 nr=15 i0=11088 f0=0x10000000020028 i1=11089 f1=0x10000000020028 i2=11090 f2=0x10000000020028 i3=11091 f3=0x10000000020028 i4=11092 f4=0x10000000020028 i5=11093 f5=0x10000000020028 i6=11094 f6=0x10000000020028 i7=11095 f7=0x10000000020028 i8=11096 f8=0x10000000020028 i9=11097 f9=0x10000000020028 i10=11098 f10=0x10000000020028 i11=11099 f11=0x10000000020028 i12=11100 f12=0x10000000020028 i13=11101 f13=0x10000000020028 i14=11102 f14=0x10000000020028
+ DataXceiver for-8334    [008] .....  2302.957007: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.957009: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45477888 count=4096
+ DataXceiver for-8334    [008] .....  2302.957010: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11103 nr=1 i0=11103 f0=0x10000000020028 i1=11089 f1=0x1000000002002c i2=11090 f2=0x1000000002002c i3=11091 f3=0x1000000002002c i4=11092 f4=0x1000000002002c i5=11093 f5=0x1000000002002c i6=11094 f6=0x1000000002002c i7=11095 f7=0x1000000002002c i8=11096 f8=0x1000000002002c i9=11097 f9=0x1000000002002c i10=11098 f10=0x1000000002002c i11=11099 f11=0x1000000002002c i12=11100 f12=0x1000000002002c i13=11101 f13=0x1000000002002c i14=11102 f14=0x1000000002002c
+ DataXceiver for-8334    [008] .....  2302.957010: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.957695: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.957785: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.957809: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45481984 count=65536
+ DataXceiver for-8334    [008] .....  2302.957816: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11104 nr=5 i0=11104 f0=0x10000000020028 i1=11105 f1=0x10000000020028 i2=11106 f2=0x10000000020028 i3=11107 f3=0x10000000020028 i4=11108 f4=0x10000000060021 i5=18446672984560482952 f5=0xffffa0c568702000 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454021120 f7=0xffffbf584485ba88 i8=4294967296 f8=0x0 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=16766227090869045064 f13=0x8553f16992058b65 i14=130706289517632 f14=0xffffa0c4fd138a48
+ DataXceiver for-8334    [008] .....  2302.957849: block_bio_queue: 254,0 RA 580640 + 256 [DataXceiver for]
+   kworker/u40:2-117     [014] .....  2302.972114: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972117: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972119: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972121: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972123: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972125: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972127: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972129: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972130: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972132: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972134: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972136: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972138: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972140: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972141: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972143: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972145: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972147: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972149: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972150: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972152: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972154: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972156: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972158: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972159: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972161: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972163: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972165: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972167: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972169: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972170: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972172: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972176: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972178: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972180: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972182: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972184: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972185: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972187: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972189: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972191: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972193: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972194: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972196: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972198: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972200: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972202: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972204: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972205: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972207: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972209: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972211: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972213: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972214: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972216: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972218: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972220: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972222: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972223: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972225: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972227: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972229: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972231: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.972233: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+    ksoftirqd/14-52      [014] ..s..  2302.972238: block_bio_complete: 254,0 RA 580384 + 256 [0]
+    ksoftirqd/14-52      [014] ..s..  2302.972260: block_bio_complete: 254,0 RA 580640 + 256 [0]
+ DataXceiver for-8334    [008] .....  2302.972296: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.972300: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45498368 count=49152
+ DataXceiver for-8334    [008] .....  2302.972306: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11108 nr=12 i0=11108 f0=0x10000000020028 i1=11109 f1=0x10000000020028 i2=11110 f2=0x10000000020028 i3=11111 f3=0x10000000020028 i4=11112 f4=0x10000000020028 i5=11113 f5=0x10000000020028 i6=11114 f6=0x10000000020028 i7=11115 f7=0x10000000020028 i8=11116 f8=0x10000000020028 i9=11117 f9=0x10000000020028 i10=11118 f10=0x10000000020028 i11=11119 f11=0x10000000020028 i12=18446744072326975151 f12=0x0 i13=16766227090869045064 f13=0x8553f16992058b65 i14=130706289517632 f14=0xffffa0c4fd138a48
+ DataXceiver for-8334    [008] .....  2302.972307: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.972957: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.973048: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.973073: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45547520 count=65536
+ DataXceiver for-8334    [008] .....  2302.973075: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11120 nr=15 i0=11120 f0=0x10000000020028 i1=11121 f1=0x10000000020028 i2=11122 f2=0x10000000020028 i3=11123 f3=0x10000000020028 i4=11124 f4=0x10000000020028 i5=11125 f5=0x10000000020028 i6=11126 f6=0x10000000020028 i7=11127 f7=0x10000000020028 i8=11128 f8=0x10000000020028 i9=11129 f9=0x10000000020028 i10=11130 f10=0x10000000020028 i11=11131 f11=0x10000000020028 i12=11132 f12=0x10000000020028 i13=11133 f13=0x10000000020028 i14=11134 f14=0x10000000020028
+ DataXceiver for-8334    [008] .....  2302.973075: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.973077: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45608960 count=4096
+ DataXceiver for-8334    [008] .....  2302.973078: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11135 nr=1 i0=11135 f0=0x10000000020028 i1=11121 f1=0x1000000002002c i2=11122 f2=0x1000000002002c i3=11123 f3=0x1000000002002c i4=11124 f4=0x1000000002002c i5=11125 f5=0x1000000002002c i6=11126 f6=0x1000000002002c i7=11127 f7=0x1000000002002c i8=11128 f8=0x1000000002002c i9=11129 f9=0x1000000002002c i10=11130 f10=0x1000000002002c i11=11131 f11=0x1000000002002c i12=11132 f12=0x1000000002002c i13=11133 f13=0x1000000002002c i14=11134 f14=0x1000000002002c
+ DataXceiver for-8334    [008] .....  2302.973079: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.973749: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.973844: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.973869: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45613056 count=65536
+ DataXceiver for-8334    [008] .....  2302.973876: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11136 nr=5 i0=11136 f0=0x10000000020028 i1=11137 f1=0x10000000020028 i2=11138 f2=0x10000000020028 i3=11139 f3=0x10000000020028 i4=11140 f4=0x10000000060028 i5=18446672984560483656 f5=0xffffa0c568703a00 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454027776 f7=0xffffbf584485bd48 i8=13872775701029513447 f8=0x8c483480424448b i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=18446639366652791368 f13=0xffffbf584485bc20 i14=4709711173715492851 f14=0x8d484c75db85c031
+ DataXceiver for-8334    [008] .....  2302.973909: block_bio_queue: 254,0 RA 580896 + 256 [DataXceiver for]
+ DataXceiver for-8334    [008] .....  2302.973912: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.973913: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45633536 count=45056
+ DataXceiver for-8334    [008] .....  2302.973918: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11141 nr=11 i0=11141 f0=0x10000000020028 i1=11142 f1=0x10000000020028 i2=11143 f2=0x10000000020028 i3=11144 f3=0x10000000020028 i4=11145 f4=0x10000000020028 i5=11146 f5=0x10000000020028 i6=11147 f6=0x10000000020028 i7=11148 f7=0x10000000020028 i8=11149 f8=0x10000000020028 i9=11150 f9=0x10000000020028 i10=11151 f10=0x10000000020028 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=18446639366652791368 f13=0xffffbf584485bc20 i14=4709711173715492851 f14=0x8d484c75db85c031
+ DataXceiver for-8334    [008] .....  2302.973918: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.974561: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.974656: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.974681: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45678592 count=65536
+ DataXceiver for-8334    [008] .....  2302.974683: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11152 nr=15 i0=11152 f0=0x10000000020028 i1=11153 f1=0x10000000020028 i2=11154 f2=0x10000000020028 i3=11155 f3=0x10000000020028 i4=11156 f4=0x10000000020028 i5=11157 f5=0x10000000020028 i6=11158 f6=0x10000000020028 i7=11159 f7=0x10000000020028 i8=11160 f8=0x10000000020028 i9=11161 f9=0x10000000020028 i10=11162 f10=0x10000000020028 i11=11163 f11=0x10000000020028 i12=11164 f12=0x10000000020028 i13=11165 f13=0x10000000020028 i14=11166 f14=0x10000000020028
+ DataXceiver for-8334    [008] .....  2302.974683: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.974685: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45740032 count=4096
+ DataXceiver for-8334    [008] .....  2302.974686: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11167 nr=1 i0=11167 f0=0x10000000020028 i1=11153 f1=0x1000000002002c i2=11154 f2=0x1000000002002c i3=11155 f3=0x1000000002002c i4=11156 f4=0x1000000002002c i5=11157 f5=0x1000000002002c i6=11158 f6=0x1000000002002c i7=11159 f7=0x1000000002002c i8=11160 f8=0x1000000002002c i9=11161 f9=0x1000000002002c i10=11162 f10=0x1000000002002c i11=11163 f11=0x1000000002002c i12=11164 f12=0x1000000002002c i13=11165 f13=0x1000000002002c i14=11166 f14=0x1000000002002c
+ DataXceiver for-8334    [008] .....  2302.974686: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.975350: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.975443: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.975468: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45744128 count=65536
+ DataXceiver for-8334    [008] .....  2302.975474: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11168 nr=5 i0=11168 f0=0x10000000020028 i1=11169 f1=0x10000000020028 i2=11170 f2=0x10000000020028 i3=11171 f3=0x10000000020028 i4=11172 f4=0x10000000060021 i5=18446672984560483184 f5=0xffffa0c568703100 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454025472 f7=0xffffbf584485bb70 i8=11160 f8=0x1000000002002c i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=18446639368454022400 f13=0x76e06df4e460 i14=13872775701029513447 f14=0x8c483480424448b
+ DataXceiver for-8334    [008] .....  2302.975507: block_bio_queue: 254,0 RA 581152 + 256 [DataXceiver for]
+   kworker/u40:2-117     [014] .....  2302.988127: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988131: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988134: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988136: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988139: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988141: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988143: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988145: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988147: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988149: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988152: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988154: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988156: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988159: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988161: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988163: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988166: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988168: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988170: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988173: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988175: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988178: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988180: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988183: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988185: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988188: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988190: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988192: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988194: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988197: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988200: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988202: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988211: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988213: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988215: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988218: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988220: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988222: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988225: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988227: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988229: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988232: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988235: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988237: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988239: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988242: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988244: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988247: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988249: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988252: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988254: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988256: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988259: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988261: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988263: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988266: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988268: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988271: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988273: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988275: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988278: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988280: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988282: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2302.988284: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+    ksoftirqd/14-52      [014] ..s..  2302.988294: block_bio_complete: 254,0 RA 580896 + 256 [0]
+    ksoftirqd/14-52      [014] ..s..  2302.988330: block_bio_complete: 254,0 RA 581152 + 256 [0]
+ DataXceiver for-8334    [008] .....  2302.988339: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.988346: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45760512 count=49152
+ DataXceiver for-8334    [008] .....  2302.988355: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11172 nr=12 i0=11172 f0=0x10000000020028 i1=11173 f1=0x10000000020028 i2=11174 f2=0x10000000020028 i3=11175 f3=0x10000000020028 i4=11176 f4=0x10000000020028 i5=11177 f5=0x10000000020028 i6=11178 f6=0x10000000020028 i7=11179 f7=0x10000000020028 i8=11180 f8=0x10000000020028 i9=11181 f9=0x10000000020028 i10=11182 f10=0x10000000020028 i11=11183 f11=0x10000000020028 i12=18446744072326975151 f12=0x0 i13=18446639368454022400 f13=0x76e06df4e460 i14=13872775701029513447 f14=0x8c483480424448b
+ DataXceiver for-8334    [008] .....  2302.988356: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.989512: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.989674: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.989716: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45809664 count=65536
+ DataXceiver for-8334    [008] .....  2302.989719: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11184 nr=15 i0=11184 f0=0x10000000020028 i1=11185 f1=0x10000000020028 i2=11186 f2=0x10000000020028 i3=11187 f3=0x10000000020028 i4=11188 f4=0x10000000020028 i5=11189 f5=0x10000000020028 i6=11190 f6=0x10000000020028 i7=11191 f7=0x10000000020028 i8=11192 f8=0x10000000020028 i9=11193 f9=0x10000000020028 i10=11194 f10=0x10000000020028 i11=11195 f11=0x10000000020028 i12=11196 f12=0x10000000020028 i13=11197 f13=0x10000000020028 i14=11198 f14=0x10000000020028
+ DataXceiver for-8334    [008] .....  2302.989719: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.989721: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45871104 count=4096
+ DataXceiver for-8334    [008] .....  2302.989722: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11199 nr=1 i0=11199 f0=0x10000000020028 i1=11185 f1=0x1000000002002c i2=11186 f2=0x1000000002002c i3=11187 f3=0x1000000002002c i4=11188 f4=0x1000000002002c i5=11189 f5=0x1000000002002c i6=11190 f6=0x1000000002002c i7=11191 f7=0x1000000002002c i8=11192 f8=0x1000000002002c i9=11193 f9=0x1000000002002c i10=11194 f10=0x1000000002002c i11=11195 f11=0x1000000002002c i12=11196 f12=0x1000000002002c i13=11197 f13=0x1000000002002c i14=11198 f14=0x1000000002002c
+ DataXceiver for-8334    [008] .....  2302.989723: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.990718: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.990845: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.990883: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45875200 count=65536
+ DataXceiver for-8334    [008] .....  2302.990891: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11200 nr=5 i0=11200 f0=0x10000000020028 i1=11201 f1=0x10000000020028 i2=11202 f2=0x10000000020028 i3=11203 f3=0x10000000020028 i4=11204 f4=0x10000000060028 i5=18446672984560482920 f5=0xffffa0c568703800 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454027264 f7=0xffffbf584485ba68 i8=4096 f8=0x318bd94af54f2f00 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=18446744072338860272 f13=0x2 i14=18446639367474101440 f14=0x100007f0100007f
+ DataXceiver for-8334    [008] .....  2302.990964: block_bio_queue: 254,0 RA 581408 + 256 [DataXceiver for]
+ DataXceiver for-8334    [008] .....  2302.990969: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.990972: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45895680 count=45056
+ DataXceiver for-8334    [008] .....  2302.990979: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11205 nr=11 i0=11205 f0=0x10000000020028 i1=11206 f1=0x10000000020028 i2=11207 f2=0x10000000020028 i3=11208 f3=0x10000000020028 i4=11209 f4=0x10000000020028 i5=11210 f5=0x10000000020028 i6=11211 f6=0x10000000020028 i7=11212 f7=0x10000000020028 i8=11213 f8=0x10000000020028 i9=11214 f9=0x10000000020028 i10=11215 f10=0x10000000020028 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=18446744072338860272 f13=0x2 i14=18446639367474101440 f14=0x100007f0100007f
+ DataXceiver for-8334    [008] .....  2302.990980: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.991865: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.992023: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.992067: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=45940736 count=65536
+ DataXceiver for-8334    [008] .....  2302.992069: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11216 nr=15 i0=11216 f0=0x10000000020028 i1=11217 f1=0x10000000020028 i2=11218 f2=0x10000000020028 i3=11219 f3=0x10000000020028 i4=11220 f4=0x10000000020028 i5=11221 f5=0x10000000020028 i6=11222 f6=0x10000000020028 i7=11223 f7=0x10000000020028 i8=11224 f8=0x10000000020028 i9=11225 f9=0x10000000020028 i10=11226 f10=0x10000000020028 i11=11227 f11=0x10000000020028 i12=11228 f12=0x10000000020028 i13=11229 f13=0x10000000020028 i14=11230 f14=0x10000000020028
+ DataXceiver for-8334    [008] .....  2302.992070: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.992071: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=46002176 count=4096
+ DataXceiver for-8334    [008] .....  2302.992073: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11231 nr=1 i0=11231 f0=0x10000000020028 i1=11217 f1=0x1000000002002c i2=11218 f2=0x1000000002002c i3=11219 f3=0x1000000002002c i4=11220 f4=0x1000000002002c i5=11221 f5=0x1000000002002c i6=11222 f6=0x1000000002002c i7=11223 f7=0x1000000002002c i8=11224 f8=0x1000000002002c i9=11225 f9=0x1000000002002c i10=11226 f10=0x1000000002002c i11=11227 f11=0x1000000002002c i12=11228 f12=0x1000000002002c i13=11229 f13=0x1000000002002c i14=11230 f14=0x1000000002002c
+ DataXceiver for-8334    [008] .....  2302.992073: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.993057: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.993179: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2302.993215: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=46006272 count=65536
+ DataXceiver for-8334    [008] .....  2302.993222: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11232 nr=5 i0=11232 f0=0x10000000020028 i1=11233 f1=0x10000000020028 i2=11234 f2=0x10000000020028 i3=11235 f3=0x10000000020028 i4=11236 f4=0x10000000060021 i5=18446672984560483224 f5=0xffffa0c568703d00 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454028544 f7=0xffffbf584485bb98 i8=7 f8=0xffffa0c4fd138a48 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=16683950708424186184 f13=0xccccc3c9f8658b4c i14=6071227514603784534 f14=0x1f0fccccccccc35d
+ DataXceiver for-8334    [008] .....  2302.993279: block_bio_queue: 254,0 RA 581664 + 256 [DataXceiver for]
+   kworker/u40:2-117     [014] .....  2303.004094: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004097: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004098: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004099: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004100: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004102: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004103: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004104: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004105: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004106: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004107: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004108: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004109: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004111: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004112: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004113: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004114: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004115: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004116: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004117: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004118: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004119: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004121: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004122: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004123: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004124: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004125: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004126: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004127: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004128: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004130: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004131: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004134: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004135: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004136: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004137: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004138: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004140: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004141: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004142: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004144: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004145: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004146: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004147: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004148: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004149: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004150: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004151: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004153: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004154: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004155: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004156: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004157: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004158: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004159: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004161: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004162: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004163: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004164: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004165: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004166: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004167: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004168: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.004169: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+    ksoftirqd/14-52      [014] ..s..  2303.004175: block_bio_complete: 254,0 RA 581408 + 256 [0]
+    ksoftirqd/14-52      [014] ..s..  2303.004193: block_bio_complete: 254,0 RA 581664 + 256 [0]
+ DataXceiver for-8334    [008] .....  2303.004210: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2303.004217: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=46022656 count=49152
+ DataXceiver for-8334    [008] .....  2303.004226: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11236 nr=12 i0=11236 f0=0x10000000020028 i1=11237 f1=0x10000000020028 i2=11238 f2=0x10000000020028 i3=11239 f3=0x10000000020028 i4=11240 f4=0x10000000020028 i5=11241 f5=0x10000000020028 i6=11242 f6=0x10000000020028 i7=11243 f7=0x10000000020028 i8=11244 f8=0x10000000020028 i9=11245 f9=0x10000000020028 i10=11246 f10=0x10000000020028 i11=11247 f11=0x10000000020028 i12=18446744072326975151 f12=0x0 i13=16683950708424186184 f13=0xccccc3c9f8658b4c i14=6071227514603784534 f14=0x1f0fccccccccc35d
+ DataXceiver for-8334    [008] .....  2303.004226: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2303.005251: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2303.005378: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2303.005417: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=46071808 count=65536
+ DataXceiver for-8334    [008] .....  2303.005419: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11248 nr=15 i0=11248 f0=0x10000000020028 i1=11249 f1=0x10000000020028 i2=11250 f2=0x10000000020028 i3=11251 f3=0x10000000020028 i4=11252 f4=0x10000000020028 i5=11253 f5=0x10000000020028 i6=11254 f6=0x10000000020028 i7=11255 f7=0x10000000020028 i8=11256 f8=0x10000000020028 i9=11257 f9=0x10000000020028 i10=11258 f10=0x10000000020028 i11=11259 f11=0x10000000020028 i12=11260 f12=0x10000000020028 i13=11261 f13=0x10000000020028 i14=11262 f14=0x10000000020028
+ DataXceiver for-8334    [008] .....  2303.005420: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2303.005422: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=46133248 count=4096
+ DataXceiver for-8334    [008] .....  2303.005423: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11263 nr=1 i0=11263 f0=0x10000000020028 i1=11249 f1=0x1000000002002c i2=11250 f2=0x1000000002002c i3=11251 f3=0x1000000002002c i4=11252 f4=0x1000000002002c i5=11253 f5=0x1000000002002c i6=11254 f6=0x1000000002002c i7=11255 f7=0x1000000002002c i8=11256 f8=0x1000000002002c i9=11257 f9=0x1000000002002c i10=11258 f10=0x1000000002002c i11=11259 f11=0x1000000002002c i12=11260 f12=0x1000000002002c i13=11261 f13=0x1000000002002c i14=11262 f14=0x1000000002002c
+ DataXceiver for-8334    [008] .....  2303.005423: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2303.006365: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2303.006422: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2303.006435: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48234496 count=65536
+ DataXceiver for-8334    [008] .....  2303.006437: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11776 nr=15 i0=11776 f0=0x10000000020028 i1=11777 f1=0x10000000020028 i2=11778 f2=0x10000000020028 i3=11779 f3=0x10000000020028 i4=11780 f4=0x10000000020028 i5=11781 f5=0x10000000020028 i6=11782 f6=0x10000000020028 i7=11783 f7=0x10000000020028 i8=11784 f8=0x10000000020028 i9=11785 f9=0x10000000020028 i10=11786 f10=0x10000000020028 i11=11787 f11=0x10000000020028 i12=11788 f12=0x10000000020028 i13=11789 f13=0x10000000020028 i14=11790 f14=0x10000000020028
+ DataXceiver for-8334    [008] .....  2303.006437: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2303.006438: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48295936 count=4096
+ DataXceiver for-8334    [008] .....  2303.006439: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11791 nr=1 i0=11791 f0=0x10000000060028 i1=11777 f1=0x1000000002002c i2=11778 f2=0x1000000002002c i3=11779 f3=0x1000000002002c i4=11780 f4=0x1000000002002c i5=11781 f5=0x1000000002002c i6=11782 f6=0x1000000002002c i7=11783 f7=0x1000000002002c i8=11784 f8=0x1000000002002c i9=11785 f9=0x1000000002002c i10=11786 f10=0x1000000002002c i11=11787 f11=0x1000000002002c i12=11788 f12=0x1000000002002c i13=11789 f13=0x1000000002002c i14=11790 f14=0x1000000002002c
+ DataXceiver for-8334    [008] .....  2303.006448: block_bio_queue: 254,0 RA 585856 + 32 [DataXceiver for]
+ DataXceiver for-8334    [008] .....  2303.006451: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2303.007109: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2303.007144: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2303.007155: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48300032 count=65536
+ DataXceiver for-8334    [008] .....  2303.007161: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11792 nr=1 i0=11792 f0=0x10000000060001 i1=93 f1=0x1000000002012c i2=18446639365717361152 f2=0xffffbf584485bf48 i3=10416984888683040912 f3=0x8948ccccccccc3c9 i4=3314229092400549059 f4=0xfe81ccccccccc35d i5=18446672984560483536 f5=0xffffa0c568702b00 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454023936 f7=0xffffbf584485bcd0 i8=3834596516940296494 f8=0x450a051784808010 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=11789 f13=0x1000000002002c i14=3834596516940296494 f14=0x450a051784808010
+ DataXceiver for-8334    [008] .....  2303.007181: block_bio_queue: 254,0 RA 585888 + 256 [DataXceiver for]
+   kworker/u40:2-117     [014] .....  2303.020133: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020136: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020137: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020138: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020141: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020143: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020144: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020145: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020146: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020147: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020148: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020149: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020150: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020151: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020152: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020154: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020155: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020156: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020157: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020158: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020159: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020160: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020161: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020162: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020163: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020165: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020166: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020167: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020168: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020169: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020170: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020171: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020172: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020173: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020174: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.020176: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+    ksoftirqd/14-52      [014] ..s..  2303.020181: block_bio_complete: 254,0 RA 585856 + 32 [0]
+    ksoftirqd/14-52      [014] ..s..  2303.020194: block_bio_complete: 254,0 RA 585888 + 256 [0]
+ DataXceiver for-8334    [008] .....  2303.020205: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11792 nr=5 i0=11792 f0=0x10000000020028 i1=11793 f1=0x10000000020028 i2=11794 f2=0x10000000020028 i3=11795 f3=0x10000000020028 i4=11796 f4=0x10000000060028 i5=18446672984560483536 f5=0xffffa0c568702b00 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446639368454023936 f7=0xffffbf584485bcd0 i8=3834596516940296494 f8=0x450a051784808010 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=11789 f13=0x1000000002002c i14=3834596516940296494 f14=0x450a051784808010
+ DataXceiver for-8334    [008] .....  2303.020272: block_bio_queue: 254,0 RA 586144 + 256 [DataXceiver for]
+ DataXceiver for-8334    [008] .....  2303.020274: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2303.020276: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48320512 count=45056
+ DataXceiver for-8334    [008] .....  2303.020278: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11797 nr=11 i0=11797 f0=0x10000000020028 i1=11798 f1=0x10000000020028 i2=11799 f2=0x10000000020028 i3=11800 f3=0x10000000020028 i4=11801 f4=0x10000000020028 i5=11802 f5=0x10000000020028 i6=11803 f6=0x10000000020028 i7=11804 f7=0x10000000020028 i8=11805 f8=0x10000000020028 i9=11806 f9=0x10000000020028 i10=11807 f10=0x10000000020028 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744072326975151 f12=0x0 i13=11789 f13=0x1000000002002c i14=3834596516940296494 f14=0x450a051784808010
+ DataXceiver for-8334    [008] .....  2303.020279: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2303.020881: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2303.020918: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2303.020928: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48365568 count=65536
+ DataXceiver for-8334    [008] .....  2303.020929: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11808 nr=15 i0=11808 f0=0x10000000020028 i1=11809 f1=0x10000000020028 i2=11810 f2=0x10000000020028 i3=11811 f3=0x10000000020028 i4=11812 f4=0x10000000020028 i5=11813 f5=0x10000000020028 i6=11814 f6=0x10000000020028 i7=11815 f7=0x10000000020028 i8=11816 f8=0x10000000020028 i9=11817 f9=0x10000000020028 i10=11818 f10=0x10000000020028 i11=11819 f11=0x10000000020028 i12=11820 f12=0x10000000020028 i13=11821 f13=0x10000000020028 i14=11822 f14=0x10000000020028
+ DataXceiver for-8334    [008] .....  2303.020929: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-8334    [008] .....  2303.020930: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48427008 count=4096
+ DataXceiver for-8334    [008] .....  2303.020931: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11823 nr=1 i0=11823 f0=0x10000000020028 i1=11809 f1=0x1000000002002c i2=11810 f2=0x1000000002002c i3=11811 f3=0x1000000002002c i4=11812 f4=0x1000000002002c i5=11813 f5=0x1000000002002c i6=11814 f6=0x1000000002002c i7=11815 f7=0x1000000002002c i8=11816 f8=0x1000000002002c i9=11817 f9=0x1000000002002c i10=11818 f10=0x1000000002002c i11=11819 f11=0x1000000002002c i12=11820 f12=0x1000000002002c i13=11821 f13=0x1000000002002c i14=11822 f14=0x1000000002002c
+ DataXceiver for-8334    [008] .....  2303.020931: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036162: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036164: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036165: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036166: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036167: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036168: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036170: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036171: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036172: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036173: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036174: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036176: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036177: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036178: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036179: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036180: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036181: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036182: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036184: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036185: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036186: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036187: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036188: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036190: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036191: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036192: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036194: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036195: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036196: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036197: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036198: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [014] .....  2303.036199: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+    ksoftirqd/14-52      [014] ..s..  2303.036203: block_bio_complete: 254,0 RA 586144 + 256 [0]

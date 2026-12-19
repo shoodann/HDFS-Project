@@ -1,0 +1,51 @@
+FSCK started by root (auth:SIMPLE) from /127.0.0.1 for path /pilot at Fri Dec 18 15:52:25 TRT 2026
+
+/pilot <dir>
+/pilot/ec <dir>
+/pilot/ec/sample 201326592 bytes, erasure-coded: policy=RS-3-2-1024k, 1 block(s):  OK
+0. BP-123540989-127.0.1.1-1797587040642:blk_-9223372036854775792_1004 len=201326592 Live_repl=5  [blk_-9223372036854775792:DatanodeInfoWithStorage[127.0.0.1:19103,DS-824e0977-418b-4557-8784-8945a9e048b7,DISK], blk_-9223372036854775791:DatanodeInfoWithStorage[127.0.0.1:19102,DS-5c431c4b-0f83-45e4-8d58-7c9181d862fa,DISK], blk_-9223372036854775790:DatanodeInfoWithStorage[127.0.0.1:19105,DS-2290875c-5f23-490b-9649-b6fe3e0493d6,DISK], blk_-9223372036854775789:DatanodeInfoWithStorage[127.0.0.1:19101,DS-fbc6ca95-7ac5-46bd-9c5a-f7fe341dab43,DISK], blk_-9223372036854775788:DatanodeInfoWithStorage[127.0.0.1:19104,DS-09d3b87c-8073-43f6-a6c2-fd3b876a8e44,DISK]]
+
+/pilot/rf <dir>
+/pilot/rf/sample 201326592 bytes, replicated: replication=3, 2 block(s):  OK
+0. BP-123540989-127.0.1.1-1797587040642:blk_1073741825_1001 len=134217728 Live_repl=3  [DatanodeInfoWithStorage[127.0.0.1:19101,DS-fbc6ca95-7ac5-46bd-9c5a-f7fe341dab43,DISK], DatanodeInfoWithStorage[127.0.0.1:19102,DS-5c431c4b-0f83-45e4-8d58-7c9181d862fa,DISK], DatanodeInfoWithStorage[127.0.0.1:19104,DS-09d3b87c-8073-43f6-a6c2-fd3b876a8e44,DISK]]
+1. BP-123540989-127.0.1.1-1797587040642:blk_1073741826_1002 len=67108864 Live_repl=3  [DatanodeInfoWithStorage[127.0.0.1:19101,DS-fbc6ca95-7ac5-46bd-9c5a-f7fe341dab43,DISK], DatanodeInfoWithStorage[127.0.0.1:19103,DS-824e0977-418b-4557-8784-8945a9e048b7,DISK], DatanodeInfoWithStorage[127.0.0.1:19105,DS-2290875c-5f23-490b-9649-b6fe3e0493d6,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	5
+ Number of racks:		1
+ Total dirs:			3
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	201326592 B
+ Total files:	1
+ Total blocks (validated):	2 (avg. block size 100663296 B)
+ Minimally replicated blocks:	2 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	3
+ Average block replication:	3.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	201326592 B
+ Total files:	1
+ Total block groups (validated):	1 (avg. block group size 201326592 B)
+ Minimally erasure-coded block groups:	1 (100.0 %)
+ Over-erasure-coded block groups:	0 (0.0 %)
+ Under-erasure-coded block groups:	0 (0.0 %)
+ Unsatisfactory placement block groups:	0 (0.0 %)
+ Average block group size:	5.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0 (0.0 %)
+ Blocks queued for replication:	0
+FSCK ended at Fri Dec 18 15:52:25 TRT 2026 in 2 milliseconds
+
+
+The filesystem under path '/pilot' is HEALTHY

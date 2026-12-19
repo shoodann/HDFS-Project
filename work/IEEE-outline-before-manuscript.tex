@@ -1,0 +1,85 @@
+\documentclass[conference]{IEEEtran}
+%\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\usepackage{url}
+\begin{document}
+\title{Characterizing Tail Latency in Erasure-Coded HDFS under Fail-Slow Storage}
+\author{\IEEEauthorblockN{Anonymous Authors}}
+\maketitle
+\begin{abstract}
+% Write after the paired analysis. Include uncertainty and scope.
+This study asks how a slow but responsive storage node affects positioned reads in HDFS. The proposed experiment holds request size constant and varies whether a request crosses a cell boundary.
+\end{abstract}
+\begin{IEEEkeywords}
+HDFS, erasure coding, tail latency, fail-slow storage
+\end{IEEEkeywords}
+\section{Introduction}
+\subsection{Motivation}
+% Follow PAPER_PLAN.md. Add verified evidence only.
+\subsection{Research Questions and Contributions}
+% Follow PAPER_PLAN.md. Add verified evidence only.
+\section{Background}
+\subsection{The HDFS Read Path}
+The client obtains block locations from the NameNode and reads data from DataNodes~\cite{hdfs}.
+\subsection{Replication and Erasure Coding}
+We plan to use the RS-3-2-1024k policy~\cite{ec}.
+\subsection{The Storage Path}
+% Follow PAPER_PLAN.md. Add verified evidence only.
+\section{Related Work}
+\subsection{Metadata and Scalability}
+File count and internal traffic affect NameNode load~\cite{limits}.
+\subsection{Fail-Slow Behavior}
+Production studies document hardware that remains available while its performance deteriorates~\cite{gunawi}.
+\subsection{Striping, Repair and Hedging}
+We distinguish striping design~\cite{okapi}, repair efficiency~\cite{less} and client hedging in an industrial deployment~\cite{hubspot}.
+\section{Research Questions and Design}
+\subsection{Competing Explanations}
+% Follow PAPER_PLAN.md. Add verified evidence only.
+\subsection{Exposure and Matched Comparisons}
+% Follow PAPER_PLAN.md. Add verified evidence only.
+\section{Experimental Setup}
+\subsection{Cluster and Dataset}
+% Follow PAPER_PLAN.md. Add verified evidence only.
+\subsection{Storage Delay Calibration}
+We plan to introduce block read delays with the Linux device mapper~\cite{delay}.
+\subsection{Workload and Instrumentation}
+% Follow PAPER_PLAN.md. Add verified evidence only.
+\subsection{Statistical Analysis}
+% Follow PAPER_PLAN.md. Add verified evidence only.
+\section{Results}
+\subsection{Intervention Checks}
+% Follow PAPER_PLAN.md. Add verified evidence only.
+\subsection{Latency by Policy}
+% Follow PAPER_PLAN.md. Add verified evidence only.
+\subsection{Cell Boundaries}
+% Follow PAPER_PLAN.md. Add verified evidence only.
+\subsection{Exposure and Load}
+% Follow PAPER_PLAN.md. Add verified evidence only.
+\section{Controlled Comparisons and Sensitivity Analysis}
+\subsection{Cache and Parity Controls}
+% Follow PAPER_PLAN.md. Add verified evidence only.
+\subsection{Queueing and Tracing Overhead}
+% Follow PAPER_PLAN.md. Add verified evidence only.
+\section{Discussion and Takeaways}
+\subsection{Interpretation}
+% Follow PAPER_PLAN.md. Add verified evidence only.
+\subsection{Operational Implications}
+% Follow PAPER_PLAN.md. Add verified evidence only.
+\section{Threats to Validity}
+\subsection{Measurement Limits}
+% Follow PAPER_PLAN.md. Add verified evidence only.
+\subsection{Generalization}
+% Follow PAPER_PLAN.md. Add verified evidence only.
+\section{Conclusion}
+% Follow PAPER_PLAN.md. Add verified evidence only.
+\bibliographystyle{IEEEtran}
+\bibliography{references/library}
+\end{document}

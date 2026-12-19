@@ -1,0 +1,18 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 6/6   #P:20
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+         python3-8281    [012] .....  2302.328508: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=23 pos=0 count=65536
+         python3-8281    [012] .....  2302.328511: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=23 idx=0 nr=15 i0=0 f0=0x1000000002002c i1=1 f1=0x1000000002002c i2=2 f2=0x1000000002002c i3=3 f3=0x1000000002002c i4=4 f4=0x1000000002002c i5=5 f5=0x1000000002002c i6=6 f6=0x1000000002002c i7=7 f7=0x1000000002002c i8=8 f8=0x1000000002002c i9=9 f9=0x1000000002002c i10=10 f10=0x1000000002002c i11=11 f11=0x1000000002002c i12=12 f12=0x1000000002002c i13=13 f13=0x1000000002002c i14=14 f14=0x1000000002002c
+         python3-8281    [012] .....  2302.328511: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+         python3-8281    [012] .....  2302.328522: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=23 pos=61440 count=4096
+         python3-8281    [012] .....  2302.328523: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=23 idx=15 nr=1 i0=15 f0=0x1000000002002c i1=1 f1=0x10000000020128 i2=2 f2=0x10000000020128 i3=3 f3=0x10000000020128 i4=4 f4=0x10000000020128 i5=5 f5=0x10000000020128 i6=6 f6=0x10000000020128 i7=7 f7=0x10000000020128 i8=8 f8=0x10000000020128 i9=9 f9=0x10000000020128 i10=10 f10=0x10000000020128 i11=11 f11=0x10000000020128 i12=12 f12=0x10000000020128 i13=13 f13=0x10000000020128 i14=14 f14=0x10000000020128
+         python3-8281    [012] .....  2302.328524: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0

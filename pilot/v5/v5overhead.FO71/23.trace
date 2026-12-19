@@ -1,0 +1,807 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 795/795   #P:20
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+          <idle>-0       [001] d..2.    70.933058: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    70.933319: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.933480: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.933510: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48300032 count=65536
+ DataXceiver for-2212    [001] .....    70.933516: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11792 nr=0 i0=92 f0=0x1000000002012c i1=93 f1=0x1000000002012c i2=18446744071969299776 f2=0xffffffff9845c12d i3=12147 f3=0x10000000020128 i4=3834596516940296494 f4=0x450a051784808010 i5=18446666171700739040 f5=0xffff8a8a2edac100 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446614924829049088 f7=0xffffb926066ffbe0 i8=18446614927361223224 f8=0xffffb926066ffb68 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=2340619771726266584 f13=0x3043394830458b49 i14=0 f14=0xffffb926066ffc10
+ DataXceiver for-2212    [001] .....    70.933583: block_bio_queue: 254,0 RA 585856 + 128 [DataXceiver for]
+ DataXceiver for-2212    [001] .....    70.933593: batch: (filemap_get_pages+0x118/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11792 nr=1 i0=11792 f0=0x10000000020021 i1=93 f1=0x1000000002012c i2=18446744071969299776 f2=0xffffffff9845c12d i3=12147 f3=0x10000000020128 i4=3834596516940296494 f4=0x450a051784808010 i5=18446666171700739040 f5=0xffff8a8a2edac100 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446614924829049088 f7=0xffffb926066ffbe0 i8=18446614927361223224 f8=0xffffb926066ffb68 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=2340619771726266584 f13=0x3043394830458b49 i14=0 f14=0xffffb926066ffc10
+ DataXceiver for-2212    [001] .....    70.933594: iosched: (io_schedule+0x4/0x80)
+ DataXceiver for-2212    [001] d..2.    70.933597: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+   kworker/u40:2-117     [002] .....    70.948203: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.948222: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.948224: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.948227: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.948229: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.948231: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.948234: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.948236: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.948238: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.948240: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.948242: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.948244: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.948246: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.948248: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.948250: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.948252: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+     ksoftirqd/2-22      [002] ..s..    70.948264: block_bio_complete: 254,0 RA 585856 + 128 [0]
+          <idle>-0       [001] d..2.    70.948297: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    70.948300: ioret: (folio_wait_bit_common+0x12a/0x370 <- io_schedule)
+ DataXceiver for-2212    [001] .....    70.948305: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11792 nr=15 i0=11792 f0=0x10000000020028 i1=11793 f1=0x10000000020028 i2=11794 f2=0x10000000020028 i3=11795 f3=0x10000000020028 i4=11796 f4=0x10000000020028 i5=11797 f5=0x10000000020028 i6=11798 f6=0x10000000020028 i7=11799 f7=0x10000000020028 i8=11800 f8=0x10000000020028 i9=11801 f9=0x10000000020028 i10=11802 f10=0x10000000020028 i11=11803 f11=0x10000000020028 i12=11804 f12=0x10000000020028 i13=11805 f13=0x10000000020028 i14=11806 f14=0x10000000020028
+ DataXceiver for-2212    [001] .....    70.948305: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.948308: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48361472 count=4096
+ DataXceiver for-2212    [001] .....    70.948309: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11807 nr=1 i0=11807 f0=0x10000000020028 i1=11793 f1=0x1000000002002c i2=11794 f2=0x1000000002002c i3=11795 f3=0x1000000002002c i4=11796 f4=0x1000000002002c i5=11797 f5=0x1000000002002c i6=11798 f6=0x1000000002002c i7=11799 f7=0x1000000002002c i8=11800 f8=0x1000000002002c i9=11801 f9=0x1000000002002c i10=11802 f10=0x1000000002002c i11=11803 f11=0x1000000002002c i12=11804 f12=0x1000000002002c i13=11805 f13=0x1000000002002c i14=11806 f14=0x1000000002002c
+ DataXceiver for-2212    [001] .....    70.948309: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] d..2.    70.948474: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    70.948525: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] d..2.    70.948740: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    70.948790: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    70.948964: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.949072: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.949095: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48365568 count=65536
+ DataXceiver for-2212    [001] .....    70.949102: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11808 nr=0 i0=92 f0=0x1000000002012c i1=93 f1=0x1000000002012c i2=4096 f2=0xffffb926066ffc88 i3=18446614924306679744 f3=0x100007f0100007f i4=18446614924603900992 f4=0xffffb926066ffb10 i5=18446666171700739256 f5=0xffff8a8a2edace00 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446614924829052416 f7=0xffffb926066ffcb8 i8=18446614924306679744 f8=0x100007f0100007f i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=18446744071987285760 f13=0x100000003 i14=18446666171700739192 f14=0x0
+ DataXceiver for-2212    [001] .....    70.949205: block_bio_queue: 254,0 RA 585984 + 128 [DataXceiver for]
+ DataXceiver for-2212    [001] .....    70.949217: batch: (filemap_get_pages+0x118/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11808 nr=1 i0=11808 f0=0x10000000020021 i1=93 f1=0x1000000002012c i2=4096 f2=0xffffb926066ffc88 i3=18446614924306679744 f3=0x100007f0100007f i4=18446614924603900992 f4=0xffffb926066ffb10 i5=18446666171700739256 f5=0xffff8a8a2edace00 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446614924829052416 f7=0xffffb926066ffcb8 i8=18446614924306679744 f8=0x100007f0100007f i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=18446744071987285760 f13=0x100000003 i14=18446666171700739192 f14=0x0
+ DataXceiver for-2212    [001] .....    70.949219: iosched: (io_schedule+0x4/0x80)
+ DataXceiver for-2212    [001] d..2.    70.949220: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+   kworker/u40:2-117     [002] .....    70.964158: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.964160: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.964161: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.964163: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.964164: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.964165: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.964166: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.964167: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.964168: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.964169: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.964170: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.964171: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.964172: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.964173: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.964174: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.964175: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+     ksoftirqd/2-22      [002] ..s..    70.964181: block_bio_complete: 254,0 RA 585984 + 128 [0]
+          <idle>-0       [001] d..2.    70.964196: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    70.964197: ioret: (folio_wait_bit_common+0x12a/0x370 <- io_schedule)
+ DataXceiver for-2212    [001] .....    70.964200: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11808 nr=15 i0=11808 f0=0x10000000020028 i1=11809 f1=0x10000000020028 i2=11810 f2=0x10000000020028 i3=11811 f3=0x10000000020028 i4=11812 f4=0x10000000020028 i5=11813 f5=0x10000000020028 i6=11814 f6=0x10000000020028 i7=11815 f7=0x10000000020028 i8=11816 f8=0x10000000020028 i9=11817 f9=0x10000000020028 i10=11818 f10=0x10000000020028 i11=11819 f11=0x10000000020028 i12=11820 f12=0x10000000020028 i13=11821 f13=0x10000000020028 i14=11822 f14=0x10000000020028
+ DataXceiver for-2212    [001] .....    70.964201: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.964203: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48427008 count=4096
+ DataXceiver for-2212    [001] .....    70.964204: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11823 nr=1 i0=11823 f0=0x10000000020028 i1=11809 f1=0x1000000002002c i2=11810 f2=0x1000000002002c i3=11811 f3=0x1000000002002c i4=11812 f4=0x1000000002002c i5=11813 f5=0x1000000002002c i6=11814 f6=0x1000000002002c i7=11815 f7=0x1000000002002c i8=11816 f8=0x1000000002002c i9=11817 f9=0x1000000002002c i10=11818 f10=0x1000000002002c i11=11819 f11=0x1000000002002c i12=11820 f12=0x1000000002002c i13=11821 f13=0x1000000002002c i14=11822 f14=0x1000000002002c
+ DataXceiver for-2212    [001] .....    70.964204: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] d..2.    70.964272: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    70.964294: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] d..2.    70.964392: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    70.964457: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    70.964581: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.964672: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.964693: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48431104 count=65536
+ DataXceiver for-2212    [001] .....    70.964700: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11824 nr=0 i0=92 f0=0x1000000002012c i1=93 f1=0x1000000002012c i2=18446666171700739648 f2=0x0 i3=147969941915 f3=0x200480040 i4=18446614924306679744 f4=0x100007f0100007f i5=18446666171700738624 f5=0xffff8a8a2edac800 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446614924829050880 f7=0xffffb926066ffa40 i8=18446666171700739648 f8=0x0 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=18446614924829049088 f13=0x7f1d9affb910 i14=13872775701029513447 f14=0x8c483480424448b
+ DataXceiver for-2212    [001] .....    70.964730: block_bio_queue: 254,0 RA 586112 + 256 [DataXceiver for]
+ DataXceiver for-2212    [001] .....    70.964738: batch: (filemap_get_pages+0x118/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11824 nr=1 i0=11824 f0=0x10000000020021 i1=93 f1=0x1000000002012c i2=18446666171700739648 f2=0x0 i3=147969941915 f3=0x200480040 i4=18446614924306679744 f4=0x100007f0100007f i5=18446666171700738624 f5=0xffff8a8a2edac800 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446614924829050880 f7=0xffffb926066ffa40 i8=18446666171700739648 f8=0x0 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=18446614924829049088 f13=0x7f1d9affb910 i14=13872775701029513447 f14=0x8c483480424448b
+ DataXceiver for-2212    [001] .....    70.964739: iosched: (io_schedule+0x4/0x80)
+ DataXceiver for-2212    [001] d..2.    70.964741: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+   kworker/u40:2-117     [002] .....    70.980264: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980266: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980268: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980269: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980270: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980271: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980272: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980273: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980274: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980275: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980276: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980278: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980279: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980280: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980281: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980282: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980283: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980284: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980286: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980287: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980288: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980289: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980290: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980291: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980292: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980293: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980294: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980295: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980296: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980297: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980298: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.980299: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+     ksoftirqd/2-22      [002] ..s..    70.980305: block_bio_complete: 254,0 RA 586112 + 256 [0]
+          <idle>-0       [001] d..2.    70.980323: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    70.980325: ioret: (folio_wait_bit_common+0x12a/0x370 <- io_schedule)
+ DataXceiver for-2212    [001] .....    70.980328: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11824 nr=15 i0=11824 f0=0x10000000020028 i1=11825 f1=0x10000000020028 i2=11826 f2=0x10000000020028 i3=11827 f3=0x10000000020028 i4=11828 f4=0x10000000020028 i5=11829 f5=0x10000000020028 i6=11830 f6=0x10000000020028 i7=11831 f7=0x10000000020028 i8=11832 f8=0x10000000020028 i9=11833 f9=0x10000000020028 i10=11834 f10=0x10000000020028 i11=11835 f11=0x10000000020028 i12=11836 f12=0x10000000020028 i13=11837 f13=0x10000000020028 i14=11838 f14=0x10000000020028
+ DataXceiver for-2212    [001] .....    70.980328: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.980330: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48492544 count=4096
+ DataXceiver for-2212    [001] .....    70.980331: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11839 nr=1 i0=11839 f0=0x10000000020028 i1=11825 f1=0x1000000002002c i2=11826 f2=0x1000000002002c i3=11827 f3=0x1000000002002c i4=11828 f4=0x1000000002002c i5=11829 f5=0x1000000002002c i6=11830 f6=0x1000000002002c i7=11831 f7=0x1000000002002c i8=11832 f8=0x1000000002002c i9=11833 f9=0x1000000002002c i10=11834 f10=0x1000000002002c i11=11835 f11=0x1000000002002c i12=11836 f12=0x1000000002002c i13=11837 f13=0x1000000002002c i14=11838 f14=0x1000000002002c
+ DataXceiver for-2212    [001] .....    70.980331: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] d..2.    70.980399: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    70.980429: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] d..2.    70.980520: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    70.980712: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    70.980841: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.980931: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.980952: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48496640 count=65536
+ DataXceiver for-2212    [001] .....    70.980954: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11840 nr=15 i0=11840 f0=0x10000000020028 i1=11841 f1=0x10000000020028 i2=11842 f2=0x10000000020028 i3=11843 f3=0x10000000020028 i4=11844 f4=0x10000000020028 i5=11845 f5=0x10000000020028 i6=11846 f6=0x10000000020028 i7=11847 f7=0x10000000020028 i8=11848 f8=0x10000000020028 i9=11849 f9=0x10000000020028 i10=11850 f10=0x10000000020028 i11=11851 f11=0x10000000020028 i12=11852 f12=0x10000000020028 i13=11853 f13=0x10000000020028 i14=11854 f14=0x10000000020028
+ DataXceiver for-2212    [001] .....    70.980954: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.980955: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48558080 count=4096
+ DataXceiver for-2212    [001] .....    70.980955: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11855 nr=1 i0=11855 f0=0x10000000060028 i1=11841 f1=0x1000000002002c i2=11842 f2=0x1000000002002c i3=11843 f3=0x1000000002002c i4=11844 f4=0x1000000002002c i5=11845 f5=0x1000000002002c i6=11846 f6=0x1000000002002c i7=11847 f7=0x1000000002002c i8=11848 f8=0x1000000002002c i9=11849 f9=0x1000000002002c i10=11850 f10=0x1000000002002c i11=11851 f11=0x1000000002002c i12=11852 f12=0x1000000002002c i13=11853 f13=0x1000000002002c i14=11854 f14=0x1000000002002c
+ DataXceiver for-2212    [001] .....    70.980964: block_bio_queue: 254,0 RA 586368 + 32 [DataXceiver for]
+ DataXceiver for-2212    [001] .....    70.980966: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] d..2.    70.980988: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    70.981128: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] d..2.    70.981139: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    70.981160: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] d..2.    70.981218: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    70.981316: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    70.981424: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.981506: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.981523: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48562176 count=65536
+ DataXceiver for-2212    [001] .....    70.981529: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11856 nr=1 i0=11856 f0=0x10000000060001 i1=93 f1=0x1000000002012c i2=18446614925224945600 f2=0xffff8a8a4673a7c0 i3=18446614925224945600 f3=0xffff8a8a4673a7c0 i4=3834596516940296494 f4=0x450a051794808010 i5=18446666171700738680 f5=0xffff8a8a2edad300 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446614924829053696 f7=0xffffb926066ffa78 i8=0 f8=0x0 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=11853 f13=0x1000000002002c i14=0 f14=0x3e8000b41ed
+ DataXceiver for-2212    [001] .....    70.981551: block_bio_queue: 254,0 RA 586400 + 256 [DataXceiver for]
+ DataXceiver for-2212    [001] .....    70.981554: iosched: (io_schedule+0x4/0x80)
+ DataXceiver for-2212    [001] d..2.    70.981555: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+   kworker/u40:2-117     [002] .....    70.996225: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996228: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996229: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996230: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+     ksoftirqd/2-22      [002] ..s..    70.996236: block_bio_complete: 254,0 RA 586368 + 32 [0]
+   kworker/u40:2-117     [002] .....    70.996247: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996249: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996250: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996251: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996252: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996253: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996254: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996256: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996257: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996258: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996259: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996261: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996262: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+          <idle>-0       [001] d..2.    70.996263: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+   kworker/u40:2-117     [002] .....    70.996263: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996264: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996265: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.996266: ioret: (folio_wait_bit_common+0x12a/0x370 <- io_schedule)
+   kworker/u40:2-117     [002] .....    70.996266: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996268: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996269: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996270: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996271: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996273: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996274: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996275: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996276: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996277: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996278: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.996279: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11856 nr=5 i0=11856 f0=0x10000000020028 i1=11857 f1=0x10000000020028 i2=11858 f2=0x10000000020028 i3=11859 f3=0x10000000020028 i4=11860 f4=0x10000000060021 i5=18446666171700738680 f5=0xffff8a8a2edad300 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446614924829053696 f7=0xffffb926066ffa78 i8=0 f8=0x0 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=11853 f13=0x1000000002002c i14=0 f14=0x3e8000b41ed
+   kworker/u40:2-117     [002] .....    70.996280: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996281: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996282: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996283: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    70.996284: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+     ksoftirqd/2-22      [002] ..s..    70.996286: block_bio_complete: 254,0 RA 586400 + 256 [0]
+ DataXceiver for-2212    [001] .....    70.996335: block_bio_queue: 254,0 RA 586656 + 256 [DataXceiver for]
+ DataXceiver for-2212    [001] .....    70.996337: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.996339: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48582656 count=45056
+ DataXceiver for-2212    [001] .....    70.996343: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11861 nr=11 i0=11861 f0=0x10000000020028 i1=11862 f1=0x10000000020028 i2=11863 f2=0x10000000020028 i3=11864 f3=0x10000000020028 i4=11865 f4=0x10000000020028 i5=11866 f5=0x10000000020028 i6=11867 f6=0x10000000020028 i7=11868 f7=0x10000000020028 i8=11869 f8=0x10000000020028 i9=11870 f9=0x10000000020028 i10=11871 f10=0x10000000020028 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=11853 f13=0x1000000002002c i14=0 f14=0x3e8000b41ed
+ DataXceiver for-2212    [001] .....    70.996343: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] d..2.    70.996439: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    70.996520: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] d..2.    70.996672: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    70.996782: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    70.996951: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.997049: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.997070: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48627712 count=65536
+ DataXceiver for-2212    [001] .....    70.997072: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11872 nr=15 i0=11872 f0=0x10000000020028 i1=11873 f1=0x10000000020028 i2=11874 f2=0x10000000020028 i3=11875 f3=0x10000000020028 i4=11876 f4=0x10000000020028 i5=11877 f5=0x10000000020028 i6=11878 f6=0x10000000020028 i7=11879 f7=0x10000000020028 i8=11880 f8=0x10000000020028 i9=11881 f9=0x10000000020028 i10=11882 f10=0x10000000020028 i11=11883 f11=0x10000000020028 i12=11884 f12=0x10000000020028 i13=11885 f13=0x10000000020028 i14=11886 f14=0x10000000020028
+ DataXceiver for-2212    [001] .....    70.997072: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.997073: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48689152 count=4096
+ DataXceiver for-2212    [001] .....    70.997074: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11887 nr=1 i0=11887 f0=0x10000000020028 i1=11873 f1=0x1000000002002c i2=11874 f2=0x1000000002002c i3=11875 f3=0x1000000002002c i4=11876 f4=0x1000000002002c i5=11877 f5=0x1000000002002c i6=11878 f6=0x1000000002002c i7=11879 f7=0x1000000002002c i8=11880 f8=0x1000000002002c i9=11881 f9=0x1000000002002c i10=11882 f10=0x1000000002002c i11=11883 f11=0x1000000002002c i12=11884 f12=0x1000000002002c i13=11885 f13=0x1000000002002c i14=11886 f14=0x1000000002002c
+ DataXceiver for-2212    [001] .....    70.997074: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] d..2.    70.997097: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    70.997227: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] d..2.    70.997323: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    70.997405: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    70.997514: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.997596: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    70.997612: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48693248 count=65536
+ DataXceiver for-2212    [001] .....    70.997615: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11888 nr=5 i0=11888 f0=0x10000000020028 i1=11889 f1=0x10000000020028 i2=11890 f2=0x10000000020028 i3=11891 f3=0x10000000020028 i4=11892 f4=0x10000000060021 i5=18446666171700738584 f5=0xffff8a8a2edac100 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446614924829049088 f7=0xffffb926066ffa18 i8=11880 f8=0x1000000002002c i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=18446614925224945600 f13=0xffff8a8a4673a7c0 i14=18446614925224945600 f14=0xffff8a8a4673a7c0
+ DataXceiver for-2212    [001] .....    70.997640: block_bio_queue: 254,0 RA 586912 + 256 [DataXceiver for]
+ DataXceiver for-2212    [001] .....    70.997643: iosched: (io_schedule+0x4/0x80)
+ DataXceiver for-2212    [001] d..2.    70.997645: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+   kworker/u40:2-117     [002] .....    71.016229: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016232: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016234: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016235: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016236: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016237: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016238: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016239: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016240: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016241: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016243: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016244: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016245: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016246: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016247: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016248: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016249: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016251: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016252: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016253: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016254: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016256: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016257: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016258: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016259: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016260: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016261: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016263: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016264: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016265: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016266: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016268: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+     ksoftirqd/2-22      [002] ..s..    71.016274: block_bio_complete: 254,0 RA 586656 + 256 [0]
+   kworker/u40:2-117     [002] .....    71.016287: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016289: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016290: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016292: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016293: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016295: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016296: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016297: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+          <idle>-0       [001] d..2.    71.016299: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+   kworker/u40:2-117     [002] .....    71.016300: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016301: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.016302: ioret: (folio_wait_bit_common+0x12a/0x370 <- io_schedule)
+   kworker/u40:2-117     [002] .....    71.016302: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.016303: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016304: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016305: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016306: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016307: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016309: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.016309: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48709632 count=49152
+   kworker/u40:2-117     [002] .....    71.016310: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016312: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016313: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016314: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016316: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016317: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016318: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.016318: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11892 nr=12 i0=11892 f0=0x10000000020028 i1=11893 f1=0x10000000020028 i2=11894 f2=0x10000000020028 i3=11895 f3=0x10000000020028 i4=11896 f4=0x10000000020028 i5=11897 f5=0x10000000020028 i6=11898 f6=0x10000000020028 i7=11899 f7=0x10000000020028 i8=11900 f8=0x10000000020028 i9=11901 f9=0x10000000020028 i10=11902 f10=0x10000000020028 i11=11903 f11=0x10000000020028 i12=18446744071991430831 f12=0x0 i13=18446614925224945600 f13=0xffff8a8a4673a7c0 i14=18446614925224945600 f14=0xffff8a8a4673a7c0
+ DataXceiver for-2212    [001] .....    71.016319: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016319: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016321: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016322: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016323: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016324: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016326: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016327: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016328: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.016329: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+     ksoftirqd/2-22      [002] ..s..    71.016331: block_bio_complete: 254,0 RA 586912 + 256 [0]
+ DataXceiver for-2212    [001] .....    71.016900: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.017006: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.017035: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48758784 count=65536
+ DataXceiver for-2212    [001] .....    71.017038: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11904 nr=15 i0=11904 f0=0x10000000020028 i1=11905 f1=0x10000000020028 i2=11906 f2=0x10000000020028 i3=11907 f3=0x10000000020028 i4=11908 f4=0x10000000020028 i5=11909 f5=0x10000000020028 i6=11910 f6=0x10000000020028 i7=11911 f7=0x10000000020028 i8=11912 f8=0x10000000020028 i9=11913 f9=0x10000000020028 i10=11914 f10=0x10000000020028 i11=11915 f11=0x10000000020028 i12=11916 f12=0x10000000020028 i13=11917 f13=0x10000000020028 i14=11918 f14=0x10000000020028
+ DataXceiver for-2212    [001] .....    71.017038: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.017040: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48820224 count=4096
+ DataXceiver for-2212    [001] .....    71.017040: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11919 nr=1 i0=11919 f0=0x10000000020028 i1=11905 f1=0x1000000002002c i2=11906 f2=0x1000000002002c i3=11907 f3=0x1000000002002c i4=11908 f4=0x1000000002002c i5=11909 f5=0x1000000002002c i6=11910 f6=0x1000000002002c i7=11911 f7=0x1000000002002c i8=11912 f8=0x1000000002002c i9=11913 f9=0x1000000002002c i10=11914 f10=0x1000000002002c i11=11915 f11=0x1000000002002c i12=11916 f12=0x1000000002002c i13=11917 f13=0x1000000002002c i14=11918 f14=0x1000000002002c
+ DataXceiver for-2212    [001] .....    71.017040: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] d..2.    71.017063: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.017308: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    71.017592: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.017676: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.017696: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48824320 count=65536
+ DataXceiver for-2212    [001] .....    71.017700: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11920 nr=5 i0=11920 f0=0x10000000020028 i1=11921 f1=0x10000000020028 i2=11922 f2=0x10000000020028 i3=11923 f3=0x10000000020028 i4=11924 f4=0x10000000060028 i5=18446666171700738544 f5=0xffff8a8a2edad100 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446614924829053184 f7=0xffffb926066ff9f0 i8=11912 f8=0x1000000002002c i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=16683950708424186184 f13=0xccccc3c9f8658b4c i14=139765131228720 f14=0x7f1ddc087c60
+ DataXceiver for-2212    [001] .....    71.017736: block_bio_queue: 254,0 RA 587168 + 256 [DataXceiver for]
+ DataXceiver for-2212    [001] .....    71.017740: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.017740: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48844800 count=45056
+ DataXceiver for-2212    [001] .....    71.017743: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11925 nr=11 i0=11925 f0=0x10000000020028 i1=11926 f1=0x10000000020028 i2=11927 f2=0x10000000020028 i3=11928 f3=0x10000000020028 i4=11929 f4=0x10000000020028 i5=11930 f5=0x10000000020028 i6=11931 f6=0x10000000020028 i7=11932 f7=0x10000000020028 i8=11933 f8=0x10000000020028 i9=11934 f9=0x10000000020028 i10=11935 f10=0x10000000020028 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=16683950708424186184 f13=0xccccc3c9f8658b4c i14=139765131228720 f14=0x7f1ddc087c60
+ DataXceiver for-2212    [001] .....    71.017743: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] d..2.    71.017767: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.017850: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    71.018064: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.018252: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.018311: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48889856 count=65536
+ DataXceiver for-2212    [001] .....    71.018315: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11936 nr=15 i0=11936 f0=0x10000000020028 i1=11937 f1=0x10000000020028 i2=11938 f2=0x10000000020028 i3=11939 f3=0x10000000020028 i4=11940 f4=0x10000000020028 i5=11941 f5=0x10000000020028 i6=11942 f6=0x10000000020028 i7=11943 f7=0x10000000020028 i8=11944 f8=0x10000000020028 i9=11945 f9=0x10000000020028 i10=11946 f10=0x10000000020028 i11=11947 f11=0x10000000020028 i12=11948 f12=0x10000000020028 i13=11949 f13=0x10000000020028 i14=11950 f14=0x10000000020028
+ DataXceiver for-2212    [001] .....    71.018315: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.018317: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48951296 count=4096
+ DataXceiver for-2212    [001] .....    71.018318: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11951 nr=1 i0=11951 f0=0x10000000020028 i1=11937 f1=0x1000000002002c i2=11938 f2=0x1000000002002c i3=11939 f3=0x1000000002002c i4=11940 f4=0x1000000002002c i5=11941 f5=0x1000000002002c i6=11942 f6=0x1000000002002c i7=11943 f7=0x1000000002002c i8=11944 f8=0x1000000002002c i9=11945 f9=0x1000000002002c i10=11946 f10=0x1000000002002c i11=11947 f11=0x1000000002002c i12=11948 f12=0x1000000002002c i13=11949 f13=0x1000000002002c i14=11950 f14=0x1000000002002c
+ DataXceiver for-2212    [001] .....    71.018319: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] d..2.    71.018512: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.018724: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    71.018807: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.018878: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.018894: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48955392 count=65536
+ DataXceiver for-2212    [001] .....    71.018897: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11952 nr=5 i0=11952 f0=0x10000000020028 i1=11953 f1=0x10000000020028 i2=11954 f2=0x10000000020028 i3=11955 f3=0x10000000020028 i4=11956 f4=0x10000000060021 i5=18446666171700738808 f5=0xffff8a8a2edacc00 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446614924829051904 f7=0xffffb926066ffaf8 i8=1 f8=0xffffb926066ffb90 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=4096 f13=0x62bc09d16988ed00 i14=2166217748014731408 f14=0x6666ccccccccc35d
+ DataXceiver for-2212    [001] .....    71.018923: block_bio_queue: 254,0 RA 587424 + 256 [DataXceiver for]
+ DataXceiver for-2212    [001] .....    71.018927: iosched: (io_schedule+0x4/0x80)
+ DataXceiver for-2212    [001] d..2.    71.018929: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+   kworker/u40:2-117     [002] .....    71.036346: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036349: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036351: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036352: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036353: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036355: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036356: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036357: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036358: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036359: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036361: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036362: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036363: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036364: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036365: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036367: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036368: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036369: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036370: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036371: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036372: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036374: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036375: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036376: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036377: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036378: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036379: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036381: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036382: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036383: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036384: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036385: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+     ksoftirqd/2-22      [002] ..s..    71.036392: block_bio_complete: 254,0 RA 587168 + 256 [0]
+   kworker/u40:2-117     [002] .....    71.036406: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036407: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036408: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036409: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036411: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036412: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036413: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036414: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036416: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+          <idle>-0       [001] d..2.    71.036416: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+   kworker/u40:2-117     [002] .....    71.036417: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036418: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036419: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.036419: ioret: (folio_wait_bit_common+0x12a/0x370 <- io_schedule)
+ DataXceiver for-2212    [001] .....    71.036421: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036421: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036422: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036423: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036425: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036426: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.036426: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=48971776 count=49152
+   kworker/u40:2-117     [002] .....    71.036427: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036428: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036430: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036431: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036432: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036433: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036434: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036435: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.036436: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11956 nr=12 i0=11956 f0=0x10000000020028 i1=11957 f1=0x10000000020028 i2=11958 f2=0x10000000020028 i3=11959 f3=0x10000000020028 i4=11960 f4=0x10000000020028 i5=11961 f5=0x10000000020028 i6=11962 f6=0x10000000020028 i7=11963 f7=0x10000000020028 i8=11964 f8=0x10000000020028 i9=11965 f9=0x10000000020028 i10=11966 f10=0x10000000020028 i11=11967 f11=0x10000000020028 i12=18446744071991430831 f12=0x0 i13=4096 f13=0x62bc09d16988ed00 i14=2166217748014731408 f14=0x6666ccccccccc35d
+ DataXceiver for-2212    [001] .....    71.036436: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036437: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036438: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036439: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036440: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036441: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036442: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.036444: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+     ksoftirqd/2-22      [002] ..s..    71.036446: block_bio_complete: 254,0 RA 587424 + 256 [0]
+ DataXceiver for-2212    [001] d..2.    71.036560: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.036636: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] d..2.    71.036789: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.037011: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    71.037163: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.037266: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.037287: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49020928 count=65536
+ DataXceiver for-2212    [001] .....    71.037289: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11968 nr=15 i0=11968 f0=0x10000000020028 i1=11969 f1=0x10000000020028 i2=11970 f2=0x10000000020028 i3=11971 f3=0x10000000020028 i4=11972 f4=0x10000000020028 i5=11973 f5=0x10000000020028 i6=11974 f6=0x10000000020028 i7=11975 f7=0x10000000020028 i8=11976 f8=0x10000000020028 i9=11977 f9=0x10000000020028 i10=11978 f10=0x10000000020028 i11=11979 f11=0x10000000020028 i12=11980 f12=0x10000000020028 i13=11981 f13=0x10000000020028 i14=11982 f14=0x10000000020028
+ DataXceiver for-2212    [001] .....    71.037289: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.037290: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49082368 count=4096
+ DataXceiver for-2212    [001] .....    71.037291: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11983 nr=1 i0=11983 f0=0x10000000020028 i1=11969 f1=0x1000000002002c i2=11970 f2=0x1000000002002c i3=11971 f3=0x1000000002002c i4=11972 f4=0x1000000002002c i5=11973 f5=0x1000000002002c i6=11974 f6=0x1000000002002c i7=11975 f7=0x1000000002002c i8=11976 f8=0x1000000002002c i9=11977 f9=0x1000000002002c i10=11978 f10=0x1000000002002c i11=11979 f11=0x1000000002002c i12=11980 f12=0x1000000002002c i13=11981 f13=0x1000000002002c i14=11982 f14=0x1000000002002c
+ DataXceiver for-2212    [001] .....    71.037291: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] d..2.    71.037313: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.037445: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    71.037719: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.037796: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.037812: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49086464 count=65536
+ DataXceiver for-2212    [001] .....    71.037816: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11984 nr=5 i0=11984 f0=0x10000000020028 i1=11985 f1=0x10000000020028 i2=11986 f2=0x10000000020028 i3=11987 f3=0x10000000020028 i4=11988 f4=0x10000000060028 i5=18446666171700739016 f5=0xffff8a8a2edac000 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446614924829048832 f7=0xffffb926066ffbc8 i8=18446666171700738768 f8=0xffffb926066ffaa0 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=74900202724879 f13=0xf66ccccccccc35d i14=18446744071968231951 f14=0xffffb926066ffb90
+ DataXceiver for-2212    [001] .....    71.037845: block_bio_queue: 254,0 RA 587680 + 256 [DataXceiver for]
+ DataXceiver for-2212    [001] .....    71.037848: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.037849: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49106944 count=45056
+ DataXceiver for-2212    [001] .....    71.037851: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=11989 nr=11 i0=11989 f0=0x10000000020028 i1=11990 f1=0x10000000020028 i2=11991 f2=0x10000000020028 i3=11992 f3=0x10000000020028 i4=11993 f4=0x10000000020028 i5=11994 f5=0x10000000020028 i6=11995 f6=0x10000000020028 i7=11996 f7=0x10000000020028 i8=11997 f8=0x10000000020028 i9=11998 f9=0x10000000020028 i10=11999 f10=0x10000000020028 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=74900202724879 f13=0xf66ccccccccc35d i14=18446744071968231951 f14=0xffffb926066ffb90
+ DataXceiver for-2212    [001] .....    71.037851: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] d..2.    71.037872: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.037961: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] d..2.    71.038051: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.038124: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    71.038201: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.038265: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.038287: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49152000 count=65536
+ DataXceiver for-2212    [001] .....    71.038289: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12000 nr=15 i0=12000 f0=0x10000000020028 i1=12001 f1=0x10000000020028 i2=12002 f2=0x10000000020028 i3=12003 f3=0x10000000020028 i4=12004 f4=0x10000000020028 i5=12005 f5=0x10000000020028 i6=12006 f6=0x10000000020028 i7=12007 f7=0x10000000020028 i8=12008 f8=0x10000000020028 i9=12009 f9=0x10000000020028 i10=12010 f10=0x10000000020028 i11=12011 f11=0x10000000020028 i12=12012 f12=0x10000000020028 i13=12013 f13=0x10000000020028 i14=12014 f14=0x10000000020028
+ DataXceiver for-2212    [001] .....    71.038289: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.038290: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49213440 count=4096
+ DataXceiver for-2212    [001] .....    71.038291: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12015 nr=1 i0=12015 f0=0x10000000020028 i1=12001 f1=0x1000000002002c i2=12002 f2=0x1000000002002c i3=12003 f3=0x1000000002002c i4=12004 f4=0x1000000002002c i5=12005 f5=0x1000000002002c i6=12006 f6=0x1000000002002c i7=12007 f7=0x1000000002002c i8=12008 f8=0x1000000002002c i9=12009 f9=0x1000000002002c i10=12010 f10=0x1000000002002c i11=12011 f11=0x1000000002002c i12=12012 f12=0x1000000002002c i13=12013 f13=0x1000000002002c i14=12014 f14=0x1000000002002c
+ DataXceiver for-2212    [001] .....    71.038291: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] d..2.    71.038316: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.038435: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] d..2.    71.038512: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.038576: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    71.038657: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.038719: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.038732: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49217536 count=65536
+ DataXceiver for-2212    [001] .....    71.038735: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12016 nr=5 i0=12016 f0=0x10000000020028 i1=12017 f1=0x10000000020028 i2=12018 f2=0x10000000020028 i3=12019 f3=0x10000000020028 i4=12020 f4=0x10000000060021 i5=18446666171700739264 f5=0xffff8a8a2edadc00 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446614924829056000 f7=0xffffb926066ffcc0 i8=12008 f8=0x1000000002002c i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=12013 f13=0xffff8a8a4673a7c0 i14=12014 f14=0x1000000002002c
+ DataXceiver for-2212    [001] .....    71.038757: block_bio_queue: 254,0 RA 587936 + 256 [DataXceiver for]
+ DataXceiver for-2212    [001] .....    71.038759: iosched: (io_schedule+0x4/0x80)
+ DataXceiver for-2212    [001] d..2.    71.038761: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+   kworker/u40:2-117     [002] .....    71.056323: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056325: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056327: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056328: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056329: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056330: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056331: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056332: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056333: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056334: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056336: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056337: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056338: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056339: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056341: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056342: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056343: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056344: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056345: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056346: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056347: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056348: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056349: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056350: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056352: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056353: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056354: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056355: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056356: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056357: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056358: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056359: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+     ksoftirqd/2-22      [002] ..s..    71.056366: block_bio_complete: 254,0 RA 587680 + 256 [0]
+   kworker/u40:2-117     [002] .....    71.056378: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056380: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056381: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056382: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056383: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056384: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056385: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056386: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056388: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056389: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056390: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056391: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056392: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+          <idle>-0       [001] d..2.    71.056393: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+   kworker/u40:2-117     [002] .....    71.056394: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056395: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056396: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.056397: ioret: (folio_wait_bit_common+0x12a/0x370 <- io_schedule)
+   kworker/u40:2-117     [002] .....    71.056397: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.056398: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056399: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056400: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056401: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056402: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056403: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.056404: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49233920 count=49152
+   kworker/u40:2-117     [002] .....    71.056405: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056406: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056407: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056408: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056410: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056411: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056412: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056413: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.056413: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12020 nr=12 i0=12020 f0=0x10000000020028 i1=12021 f1=0x10000000020028 i2=12022 f2=0x10000000020028 i3=12023 f3=0x10000000020028 i4=12024 f4=0x10000000020028 i5=12025 f5=0x10000000020028 i6=12026 f6=0x10000000020028 i7=12027 f7=0x10000000020028 i8=12028 f8=0x10000000020028 i9=12029 f9=0x10000000020028 i10=12030 f10=0x10000000020028 i11=12031 f11=0x10000000020028 i12=18446744071991430831 f12=0x0 i13=12013 f13=0xffff8a8a4673a7c0 i14=12014 f14=0x1000000002002c
+ DataXceiver for-2212    [001] .....    71.056414: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056414: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.056415: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+     ksoftirqd/2-22      [002] ..s..    71.056417: block_bio_complete: 254,0 RA 587936 + 256 [0]
+ DataXceiver for-2212    [001] d..2.    71.056527: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.056605: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] d..2.    71.056746: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.056830: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    71.056982: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.057074: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.057093: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=50266112 count=65536
+ DataXceiver for-2212    [001] .....    71.057099: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12272 nr=0 i0=95 f0=0x1000000002012c i1=96 f1=0x1000000002012c i2=0 f2=0x0 i3=18446744071970154978 f3=0xffffb926066ffe38 i4=0 f4=0x0 i5=18446666171700738704 f5=0xffff8a8a2edac600 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446614924829050368 f7=0xffffb926066ffa90 i8=71057055816 f8=0xffff8a8a36160801 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=12013 f13=0xffff8a8a4673a7c0 i14=18446614924306679744 f14=0x100007f0100007f
+ DataXceiver for-2212    [001] .....    71.057119: block_bio_queue: 254,0 RA 589696 + 128 [DataXceiver for]
+ DataXceiver for-2212    [001] .....    71.057127: batch: (filemap_get_pages+0x118/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12272 nr=1 i0=12272 f0=0x10000000020021 i1=96 f1=0x1000000002012c i2=0 f2=0x0 i3=18446744071970154978 f3=0xffffb926066ffe38 i4=0 f4=0x0 i5=18446666171700738704 f5=0xffff8a8a2edac600 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446614924829050368 f7=0xffffb926066ffa90 i8=71057055816 f8=0xffff8a8a36160801 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=12013 f13=0xffff8a8a4673a7c0 i14=18446614924306679744 f14=0x100007f0100007f
+ DataXceiver for-2212    [001] .....    71.057128: iosched: (io_schedule+0x4/0x80)
+ DataXceiver for-2212    [001] d..2.    71.057130: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+   kworker/u40:2-117     [002] .....    71.076201: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.076203: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.076204: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.076205: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.076206: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.076207: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.076209: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.076210: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.076211: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.076212: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.076213: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.076214: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.076215: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.076216: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.076217: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.076218: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+     ksoftirqd/2-22      [002] ..s..    71.076225: block_bio_complete: 254,0 RA 589696 + 128 [0]
+          <idle>-0       [001] d..2.    71.076254: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    71.076255: ioret: (folio_wait_bit_common+0x12a/0x370 <- io_schedule)
+ DataXceiver for-2212    [001] .....    71.076257: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12272 nr=15 i0=12272 f0=0x10000000020028 i1=12273 f1=0x10000000020028 i2=12274 f2=0x10000000020028 i3=12275 f3=0x10000000020028 i4=12276 f4=0x10000000020028 i5=12277 f5=0x10000000020028 i6=12278 f6=0x10000000020028 i7=12279 f7=0x10000000020028 i8=12280 f8=0x10000000020028 i9=12281 f9=0x10000000020028 i10=12282 f10=0x10000000020028 i11=12283 f11=0x10000000020028 i12=12284 f12=0x10000000020028 i13=12285 f13=0x10000000020028 i14=12286 f14=0x10000000020028
+ DataXceiver for-2212    [001] .....    71.076258: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.076259: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=50327552 count=4096
+ DataXceiver for-2212    [001] .....    71.076260: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12287 nr=1 i0=12287 f0=0x10000000020028 i1=12273 f1=0x1000000002002c i2=12274 f2=0x1000000002002c i3=12275 f3=0x1000000002002c i4=12276 f4=0x1000000002002c i5=12277 f5=0x1000000002002c i6=12278 f6=0x1000000002002c i7=12279 f7=0x1000000002002c i8=12280 f8=0x1000000002002c i9=12281 f9=0x1000000002002c i10=12282 f10=0x1000000002002c i11=12283 f11=0x1000000002002c i12=12284 f12=0x1000000002002c i13=12285 f13=0x1000000002002c i14=12286 f14=0x1000000002002c
+ DataXceiver for-2212    [001] .....    71.076260: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] d..2.    71.076339: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.076407: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] d..2.    71.076539: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.076621: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    71.076775: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.076866: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.076884: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49283072 count=65536
+ DataXceiver for-2212    [001] .....    71.076887: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12032 nr=15 i0=12032 f0=0x10000000020028 i1=12033 f1=0x10000000020028 i2=12034 f2=0x10000000020028 i3=12035 f3=0x10000000020028 i4=12036 f4=0x10000000020028 i5=12037 f5=0x10000000020028 i6=12038 f6=0x10000000020028 i7=12039 f7=0x10000000020028 i8=12040 f8=0x10000000020028 i9=12041 f9=0x10000000020028 i10=12042 f10=0x10000000020028 i11=12043 f11=0x10000000020028 i12=12044 f12=0x10000000020028 i13=12045 f13=0x10000000020028 i14=12046 f14=0x10000000020028
+ DataXceiver for-2212    [001] .....    71.076887: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.076888: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49344512 count=4096
+ DataXceiver for-2212    [001] .....    71.076889: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12047 nr=1 i0=12047 f0=0x10000000020028 i1=12033 f1=0x1000000002002c i2=12034 f2=0x1000000002002c i3=12035 f3=0x1000000002002c i4=12036 f4=0x1000000002002c i5=12037 f5=0x1000000002002c i6=12038 f6=0x1000000002002c i7=12039 f7=0x1000000002002c i8=12040 f8=0x1000000002002c i9=12041 f9=0x1000000002002c i10=12042 f10=0x1000000002002c i11=12043 f11=0x1000000002002c i12=12044 f12=0x1000000002002c i13=12045 f13=0x1000000002002c i14=12046 f14=0x1000000002002c
+ DataXceiver for-2212    [001] .....    71.076889: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] d..2.    71.076909: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.077041: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] d..2.    71.077138: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.077192: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    71.077286: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.077362: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.077377: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49348608 count=65536
+ DataXceiver for-2212    [001] .....    71.077380: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12048 nr=5 i0=12048 f0=0x10000000020028 i1=12049 f1=0x10000000020028 i2=12050 f2=0x10000000020028 i3=12051 f3=0x10000000020028 i4=12052 f4=0x10000000060028 i5=18446666171700739248 f5=0xffff8a8a2edaca00 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446614924829051392 f7=0xffffb926066ffcb0 i8=18446666171700723712 f8=0x0 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=9439548293599528075 f13=0x300ec3f7241c8b49 i14=4294967301 f14=0xffffb926066ffce0
+ DataXceiver for-2212    [001] .....    71.077405: block_bio_queue: 254,0 RA 588192 + 256 [DataXceiver for]
+ DataXceiver for-2212    [001] .....    71.077407: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.077408: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49369088 count=45056
+ DataXceiver for-2212    [001] .....    71.077411: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12053 nr=11 i0=12053 f0=0x10000000020028 i1=12054 f1=0x10000000020028 i2=12055 f2=0x10000000020028 i3=12056 f3=0x10000000020028 i4=12057 f4=0x10000000020028 i5=12058 f5=0x10000000020028 i6=12059 f6=0x10000000020028 i7=12060 f7=0x10000000020028 i8=12061 f8=0x10000000020028 i9=12062 f9=0x10000000020028 i10=12063 f10=0x10000000020028 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=9439548293599528075 f13=0x300ec3f7241c8b49 i14=4294967301 f14=0xffffb926066ffce0
+ DataXceiver for-2212    [001] .....    71.077411: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] d..2.    71.077432: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.077518: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] d..2.    71.077601: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.077656: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    71.077759: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.077823: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.077837: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49414144 count=65536
+ DataXceiver for-2212    [001] .....    71.077839: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12064 nr=15 i0=12064 f0=0x10000000020028 i1=12065 f1=0x10000000020028 i2=12066 f2=0x10000000020028 i3=12067 f3=0x10000000020028 i4=12068 f4=0x10000000020028 i5=12069 f5=0x10000000020028 i6=12070 f6=0x10000000020028 i7=12071 f7=0x10000000020028 i8=12072 f8=0x10000000020028 i9=12073 f9=0x10000000020028 i10=12074 f10=0x10000000020028 i11=12075 f11=0x10000000020028 i12=12076 f12=0x10000000020028 i13=12077 f13=0x10000000020028 i14=12078 f14=0x10000000020028
+ DataXceiver for-2212    [001] .....    71.077839: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.077840: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49475584 count=4096
+ DataXceiver for-2212    [001] .....    71.077841: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12079 nr=1 i0=12079 f0=0x10000000020028 i1=12065 f1=0x1000000002002c i2=12066 f2=0x1000000002002c i3=12067 f3=0x1000000002002c i4=12068 f4=0x1000000002002c i5=12069 f5=0x1000000002002c i6=12070 f6=0x1000000002002c i7=12071 f7=0x1000000002002c i8=12072 f8=0x1000000002002c i9=12073 f9=0x1000000002002c i10=12074 f10=0x1000000002002c i11=12075 f11=0x1000000002002c i12=12076 f12=0x1000000002002c i13=12077 f13=0x1000000002002c i14=12078 f14=0x1000000002002c
+ DataXceiver for-2212    [001] .....    71.077841: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] d..2.    71.077860: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.077970: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] d..2.    71.078049: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.078112: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    71.078186: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.078248: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.078261: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49479680 count=65536
+ DataXceiver for-2212    [001] .....    71.078265: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12080 nr=5 i0=12080 f0=0x10000000020028 i1=12081 f1=0x10000000020028 i2=12082 f2=0x10000000020028 i3=12083 f3=0x10000000020028 i4=12084 f4=0x10000000060021 i5=18446666171700738664 f5=0xffff8a8a2edac200 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446614924829049344 f7=0xffffb926066ffa68 i8=3834596516940296494 f8=0x450a0517cc808010 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=12077 f13=0x1000000002002c i14=12078 f14=0x1000000002002c
+ DataXceiver for-2212    [001] .....    71.078288: block_bio_queue: 254,0 RA 588448 + 256 [DataXceiver for]
+ DataXceiver for-2212    [001] .....    71.078290: iosched: (io_schedule+0x4/0x80)
+ DataXceiver for-2212    [001] d..2.    71.078292: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+   kworker/u40:2-117     [002] .....    71.092200: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092203: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092204: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092206: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092207: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092208: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092209: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092210: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092211: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092212: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092213: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092214: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092216: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092217: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092218: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092219: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092220: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092221: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092222: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092223: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092225: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092226: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092227: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092228: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092229: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092230: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092231: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092233: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092234: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092235: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092236: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092237: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+     ksoftirqd/2-22      [002] ..s..    71.092243: block_bio_complete: 254,0 RA 588192 + 256 [0]
+   kworker/u40:2-117     [002] .....    71.092256: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092257: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092258: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092260: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092261: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092262: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092263: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092264: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092266: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092267: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092268: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+          <idle>-0       [001] d..2.    71.092269: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+   kworker/u40:2-117     [002] .....    71.092269: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092271: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.092271: ioret: (folio_wait_bit_common+0x12a/0x370 <- io_schedule)
+   kworker/u40:2-117     [002] .....    71.092272: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.092272: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092273: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092274: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092275: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092277: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092278: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.092278: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49496064 count=49152
+   kworker/u40:2-117     [002] .....    71.092279: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092281: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092282: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092283: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092285: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092287: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.092287: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12084 nr=12 i0=12084 f0=0x10000000020028 i1=12085 f1=0x10000000020028 i2=12086 f2=0x10000000020028 i3=12087 f3=0x10000000020028 i4=12088 f4=0x10000000020028 i5=12089 f5=0x10000000020028 i6=12090 f6=0x10000000020028 i7=12091 f7=0x10000000020028 i8=12092 f8=0x10000000020028 i9=12093 f9=0x10000000020028 i10=12094 f10=0x10000000020028 i11=12095 f11=0x10000000020028 i12=18446744071991430831 f12=0x0 i13=12077 f13=0x1000000002002c i14=12078 f14=0x1000000002002c
+   kworker/u40:2-117     [002] .....    71.092288: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.092288: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092289: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092290: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092292: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092293: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092294: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.092295: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+     ksoftirqd/2-22      [002] ..s..    71.092297: block_bio_complete: 254,0 RA 588448 + 256 [0]
+ DataXceiver for-2212    [001] d..2.    71.092420: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.092492: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] d..2.    71.092633: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.092719: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    71.092870: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.092977: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.092998: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49545216 count=65536
+ DataXceiver for-2212    [001] .....    71.093000: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12096 nr=15 i0=12096 f0=0x10000000020028 i1=12097 f1=0x10000000020028 i2=12098 f2=0x10000000020028 i3=12099 f3=0x10000000020028 i4=12100 f4=0x10000000020028 i5=12101 f5=0x10000000020028 i6=12102 f6=0x10000000020028 i7=12103 f7=0x10000000020028 i8=12104 f8=0x10000000020028 i9=12105 f9=0x10000000020028 i10=12106 f10=0x10000000020028 i11=12107 f11=0x10000000020028 i12=12108 f12=0x10000000020028 i13=12109 f13=0x10000000020028 i14=12110 f14=0x10000000020028
+ DataXceiver for-2212    [001] .....    71.093000: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.093001: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49606656 count=4096
+ DataXceiver for-2212    [001] .....    71.093001: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12111 nr=1 i0=12111 f0=0x10000000020028 i1=12097 f1=0x1000000002002c i2=12098 f2=0x1000000002002c i3=12099 f3=0x1000000002002c i4=12100 f4=0x1000000002002c i5=12101 f5=0x1000000002002c i6=12102 f6=0x1000000002002c i7=12103 f7=0x1000000002002c i8=12104 f8=0x1000000002002c i9=12105 f9=0x1000000002002c i10=12106 f10=0x1000000002002c i11=12107 f11=0x1000000002002c i12=12108 f12=0x1000000002002c i13=12109 f13=0x1000000002002c i14=12110 f14=0x1000000002002c
+ DataXceiver for-2212    [001] .....    71.093001: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] d..2.    71.093023: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.093149: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] d..2.    71.093248: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.093304: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    71.093403: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.093476: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.093491: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49610752 count=65536
+ DataXceiver for-2212    [001] .....    71.093494: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12112 nr=5 i0=12112 f0=0x10000000020028 i1=12113 f1=0x10000000020028 i2=12114 f2=0x10000000020028 i3=12115 f3=0x10000000020028 i4=12116 f4=0x10000000060028 i5=18446666171700739144 f5=0xffff8a8a2edac000 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446614924829048832 f7=0xffffb926066ffc48 i8=5212072144894103546 f8=0xccccccc35d5c415b i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=18446666171700739280 f13=0xffff8a8a2edaca00 i14=12110 f14=0x1000000002002c
+ DataXceiver for-2212    [001] .....    71.093519: block_bio_queue: 254,0 RA 588704 + 256 [DataXceiver for]
+ DataXceiver for-2212    [001] .....    71.093522: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.093522: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49631232 count=45056
+ DataXceiver for-2212    [001] .....    71.093525: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12117 nr=11 i0=12117 f0=0x10000000020028 i1=12118 f1=0x10000000020028 i2=12119 f2=0x10000000020028 i3=12120 f3=0x10000000020028 i4=12121 f4=0x10000000020028 i5=12122 f5=0x10000000020028 i6=12123 f6=0x10000000020028 i7=12124 f7=0x10000000020028 i8=12125 f8=0x10000000020028 i9=12126 f9=0x10000000020028 i10=12127 f10=0x10000000020028 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=18446666171700739280 f13=0xffff8a8a2edaca00 i14=12110 f14=0x1000000002002c
+ DataXceiver for-2212    [001] .....    71.093525: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] d..2.    71.093546: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.093622: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] d..2.    71.093706: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.093770: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    71.093844: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.093906: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.093919: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49676288 count=65536
+ DataXceiver for-2212    [001] .....    71.093920: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12128 nr=15 i0=12128 f0=0x10000000020028 i1=12129 f1=0x10000000020028 i2=12130 f2=0x10000000020028 i3=12131 f3=0x10000000020028 i4=12132 f4=0x10000000020028 i5=12133 f5=0x10000000020028 i6=12134 f6=0x10000000020028 i7=12135 f7=0x10000000020028 i8=12136 f8=0x10000000020028 i9=12137 f9=0x10000000020028 i10=12138 f10=0x10000000020028 i11=12139 f11=0x10000000020028 i12=12140 f12=0x10000000020028 i13=12141 f13=0x10000000020028 i14=12142 f14=0x10000000020028
+ DataXceiver for-2212    [001] .....    71.093921: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.093922: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49737728 count=4096
+ DataXceiver for-2212    [001] .....    71.093922: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12143 nr=1 i0=12143 f0=0x10000000020028 i1=12129 f1=0x1000000002002c i2=12130 f2=0x1000000002002c i3=12131 f3=0x1000000002002c i4=12132 f4=0x1000000002002c i5=12133 f5=0x1000000002002c i6=12134 f6=0x1000000002002c i7=12135 f7=0x1000000002002c i8=12136 f8=0x1000000002002c i9=12137 f9=0x1000000002002c i10=12138 f10=0x1000000002002c i11=12139 f11=0x1000000002002c i12=12140 f12=0x1000000002002c i13=12141 f13=0x1000000002002c i14=12142 f14=0x1000000002002c
+ DataXceiver for-2212    [001] .....    71.093922: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] d..2.    71.093940: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.094057: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] d..2.    71.094138: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.094198: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] .....    71.094298: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.094359: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.094374: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49741824 count=65536
+ DataXceiver for-2212    [001] .....    71.094377: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12144 nr=5 i0=12144 f0=0x10000000020028 i1=12145 f1=0x10000000020028 i2=12146 f2=0x10000000020028 i3=12147 f3=0x10000000020028 i4=12148 f4=0x10000000060021 i5=18446666171700738856 f5=0xffff8a8a2edade00 i6=2667304469255964043 f6=0x41c58941bc4d8b44 i7=18446614924829056512 f7=0xffffb926066ffb28 i8=18446614926366918848 f8=0xffff8a8a8a84c8a8 i9=0 f9=0x0 i10=0 f10=0x10000 i11=14448621319857966850 f11=0xffff66850fc53941 i12=18446744071991430831 f12=0x0 i13=4096 f13=0x62bc09d16988ed00 i14=16760597591334831944 f14=0x8567f16992058b65
+ DataXceiver for-2212    [001] .....    71.094398: block_bio_queue: 254,0 RA 588960 + 256 [DataXceiver for]
+ DataXceiver for-2212    [001] .....    71.094401: iosched: (io_schedule+0x4/0x80)
+ DataXceiver for-2212    [001] d..2.    71.094403: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+   kworker/u40:2-117     [002] .....    71.108233: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108237: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108239: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108241: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108243: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108245: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108247: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108249: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108251: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108253: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108254: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108257: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108258: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108260: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108262: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108264: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108266: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108268: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108270: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108272: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108274: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108275: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108277: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108279: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108281: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108283: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108285: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108287: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108288: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108290: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108292: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108294: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+     ksoftirqd/2-22      [002] ..s..    71.108304: block_bio_complete: 254,0 RA 588704 + 256 [0]
+   kworker/u40:2-117     [002] .....    71.108334: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108337: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+          <idle>-0       [001] d..2.    71.108338: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+   kworker/u40:2-117     [002] .....    71.108340: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.108340: ioret: (folio_wait_bit_common+0x12a/0x370 <- io_schedule)
+ DataXceiver for-2212    [001] .....    71.108340: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108342: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108344: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.108345: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=27 pos=49758208 count=49152
+   kworker/u40:2-117     [002] .....    71.108346: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108348: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108350: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108352: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108354: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+ DataXceiver for-2212    [001] .....    71.108354: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=27 idx=12148 nr=12 i0=12148 f0=0x10000000020028 i1=12149 f1=0x10000000020028 i2=12150 f2=0x10000000020028 i3=12151 f3=0x10000000020028 i4=12152 f4=0x10000000020028 i5=12153 f5=0x10000000020028 i6=12154 f6=0x10000000020028 i7=12155 f7=0x10000000020028 i8=12156 f8=0x10000000020028 i9=12157 f9=0x10000000020028 i10=12158 f10=0x10000000020028 i11=12159 f11=0x10000000020028 i12=18446744071991430831 f12=0x0 i13=4096 f13=0x62bc09d16988ed00 i14=16760597591334831944 f14=0x8567f16992058b65
+ DataXceiver for-2212    [001] .....    71.108354: getret: (filemap_splice_read+0x12c/0x2b0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108356: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108358: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108359: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108362: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108364: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108366: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108368: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108369: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108371: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108373: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108375: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108377: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108379: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108381: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108383: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108385: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108387: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108389: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108391: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108393: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108394: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [002] .....    71.108396: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+     ksoftirqd/2-22      [002] ..s..    71.108401: block_bio_complete: 254,0 RA 588960 + 256 [0]
+ DataXceiver for-2212    [001] d..2.    71.108506: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0       [001] d..2.    71.108550: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=DataXceiver for next_pid=2212 next_prio=120
+ DataXceiver for-2212    [001] d..2.    71.108746: sched_switch: prev_comm=DataXceiver for prev_pid=2212 prev_prio=120 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120

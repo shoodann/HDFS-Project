@@ -1,0 +1,303 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\begin{document}
+\title{Characterizing Tail Latency in Erasure-Coded HDFS under Fail-Slow Storage}
+\author{\IEEEauthorblockN{Anonymous Authors}
+\IEEEauthorblockA{Advanced Computer Architecture\\Research manuscript, December 2026}}
+\maketitle
+\begin{abstract}
+A storage node may remain responsive while its disk service time increases. In a distributed file system, the resulting read latency depends on physical data placement, the selected storage replica, and the operating system page cache. This paper presents a four-stage experimental characterization of positioned reads in Hadoop Distributed File System (HDFS) under controlled block-device delay. We use a single-host, five-DataNode WSL2 testbed with three-way replication and Reed--Solomon RS(3,2) coding. Our primary experiment comprises 216 randomized trials and 18,144 verified 64 KiB reads, with matched addresses, two cache preparations, three read-delay settings, and three client routes. A Linux kernel return probe identifies the first page-cache lookup and serving block file for each request. At a configured 10 ms delay, the median of trial p95 latencies for cold erasure-coded reads increased from 0.642 to 20.019 ms, whereas preloaded reads remained below 0.54 ms across delay settings. Replicated reads explicitly routed to the same DataNode showed a comparable increase. A secondary experiment replays selected offsets derived from a public taxi-trip Parquet file. It finds that even a nonempty first cache lookup can coexist with a long request latency: 76 of 261 such cold-assigned EC reads exceeded 10 ms. The results characterize cache-dependent propagation of storage delays in this testbed. They provide no cluster-scale p99 or durability guarantee, and motivate larger experiments with page-level I/O completion tracing.
+\end{abstract}
+\begin{IEEEkeywords}
+HDFS, erasure coding, replication, fail-slow storage, page cache, tail latency, fault injection
+\end{IEEEkeywords}
+
+\section{Introduction}
+Large-scale file systems are designed to distribute storage and computation across many machines. HDFS uses separate metadata and data services to provide high-throughput access to large files~\cite{hdfs}. Replication has traditionally protected files against loss of DataNodes. More storage-efficient erasure coding introduces a different physical arrangement of data and redundancy~\cite{ec,survey}. This arrangement may also influence the observed latency of healthy reads when a storage node is slow.
+
+Fail-slow behavior describes a component that continues operating at degraded performance. Production studies document degraded disks, networks and other hardware, and show that performance faults can affect distributed software~\cite{gunawi,dong}. A live DataNode can therefore accept a read even when the underlying storage path is delayed. Our investigation concerns the foreground read path while the node remains available. It is motivated by the absence of an obvious relationship between a device-level delay and an application-level latency distribution.
+
+Several mechanisms can explain why nominally similar reads behave differently. A range may involve one or more EC data cells, and a replicated file may be read from any eligible copy. An operating system may already hold part or all of the requested range in its page cache. Furthermore, a cached folio may still be waiting for storage I/O. Under concurrent load, timing also reflects queues and overlapping service. These mechanisms should be measured before making a claim about the relative performance of storage policies.
+
+We ask three research questions.
+\begin{itemize}
+\item \textbf{RQ1:} How does fail-slow storage affect positioned reads in erasure-coded and replicated HDFS, including requests that span a cell boundary?
+\item \textbf{RQ2:} How does page-cache preparation influence the propagation of storage delays into application-level latency when the requested DataNode is controlled?
+\item \textbf{RQ3:} How do access patterns, request concurrency and a real-data-derived access trace affect the observed latency distribution and device activity?
+\end{itemize}
+Our contributions are a controlled fault-injection testbed, a reproducible sequence of experiments, and a request-level matching method for the Linux cache lookup and block placement. The characterization includes a negative result: the added median penalty for a crossing request did not exceed the penalty for a single-cell request to the slow node in the tested V2 conditions. The main experiment further finds comparable delay propagation for targeted replicated and EC reads. The final trace highlights the inadequacy of a simple page-presence indicator for predicting a complete request's service time. These are observations from one virtualized host and one coded block group. Detecting new bugs, developing a repair algorithm, and establishing a deployment-wide performance advantage are outside the measured contribution.
+
+\section{Background}
+\subsection{HDFS foreground reads}
+The NameNode maintains the namespace and block metadata. A client obtains block locations from the NameNode and retrieves bytes from DataNodes~\cite{hdfs}. HDFS scalability also depends on metadata volume, heartbeats and block reports~\cite{limits}. We keep the file count and topology fixed, and reuse opened client streams to reduce the contribution of namespace operations. The original HDFS design emphasized streaming bandwidth. Individual positioned-read latency is a different evaluation objective.
+
+With three-way replication (RF3), each logical block has three copies. A client can choose an available replica according to its implementation and configuration. With RS(3,2), three data cells and two parity cells form a stripe. For a complete stripe, the coding storage factor is $5/3$ before metadata, padding and checksums. RF3 uses a factor of three. These configurations target different redundancy and storage-cost tradeoffs. Our comparison concerns foreground latency at the selected data path.
+
+Let the EC cell size be $C=2^{20}$ bytes. For logical offset $x$, the data-cell index is
+\begin{equation}
+j(x)=\left\lfloor{x/C}\right\rfloor\bmod 3.
+\label{eq:cell}
+\end{equation}
+The internal offset at that data fragment is
+\begin{equation}
+u(x)=C\left\lfloor{x/(3C)}\right\rfloor+(x\bmod C).
+\label{eq:internal}
+\end{equation}
+These equations apply within the first complete block group considered here. A request of length $L=2^{16}$ may remain inside one cell or straddle its boundary. Depending on the location map, a straddling request can require data from two separate DataNodes. For a healthy range in our experiment, parity is unnecessary unless the client initiates reconstruction. We do not measure repair.
+
+\subsection{Cache and storage path}
+The operating system page cache can satisfy file reads from memory. A data request may exercise more than one page lookup. The Linux read path searches an address-space mapping for cached folios and may initiate readahead when the requested folio is absent~\cite{filemap}. A returned folio may still need I/O synchronization. The outcome of a starting-page lookup therefore differs from the state of all pages in a request. At 4 KiB per page, a 64 KiB aligned read spans 16 pages.
+
+We distinguish the following levels of evidence. The first is planned placement exposure, computed from the byte offset and HDFS location metadata. The second is observed block-file access, identified by kernel device and inode numbers. The third is cache residency at preparation time, sampled with \texttt{mincore}~\cite{mincore}. The fourth is the first lookup result during the request, measured by a kernel probe. Finally, block-device counters measure actual storage activity at the mapped device. These counters include filesystem behavior and may include metadata, checksums and readahead. They cannot directly count application cache misses.
+
+\section{Related Work}
+\subsection{Performance faults and distributed storage}
+Gunawi et al. characterize hardware performance faults in production systems~\cite{gunawi}. Dong et al. investigate 48 real-world fail-slow hardware failure bugs and develop the Sieve testing framework, including an evaluation on HDFS~\cite{dong}. Our experiment introduces a constant read delay at a Linux block-device mapper and measures the propagation of the delay to foreground reads. The intervention models one storage symptom, and our study does not reproduce the diversity of production failure modes or attempt bug detection.
+
+\subsection{Erasure-coded storage performance}
+The practical design of erasure codes involves storage efficiency, recovery cost, computation and access behavior~\cite{survey}. Xia et al.'s HACFS uses fast and compact redundancy codes to improve recovery and storage efficiency~\cite{xia}. LESS targets I/O cost during recovery and evaluates its design on HDFS~\cite{less}. Our work holds the standard RS(3,2) policy fixed and focuses on live DataNodes and normal reads. Okapi decouples data striping from redundancy grouping and investigates performance implications of this design~\cite{okapi}. Its latency measurements motivate accounting for striping geometry when analyzing read requests.
+
+A particularly close industrial report describes hedging HDFS EC reads through concurrent reconstruction around slow DataNodes~\cite{hubspot}. We therefore make no claim to discovering the EC straggler problem or proposing a new hedged-read mechanism. Our specific empirical objective is to isolate the effects of cache preparation, selected data path and delay dose, supported by kernel lookup records. The published-work comparison is targeted rather than exhaustive. Any priority claim requires a broader search and reproduction on independent machines.
+
+\section{Research Questions and Design}
+The experiments evolved in four stages. V1 verified the basic intervention and request generator. V2 controlled the geometry and prioritized a known replica, while comparing first and repeated reads. V3 explored access locality and concurrency. V4 used controlled cache preparation and verified actual serving block files. The early stages are exploratory. Their outcomes informed the main V4 experiment, so they are not independent confirmatory replications.
+
+The working predictions were that reads requiring the delayed data path would experience higher latency, touching more fragments might amplify this penalty, and cache reuse could reduce its propagation. The second prediction can fail if the required slow operation dominates a request regardless of the number of healthy fragments involved. RQ2 requires stronger evidence than a correlation between device counts and latency. We therefore alter cache preparation and block delay in a factorial design while keeping the logical addresses fixed within each paired round.
+
+Table~\ref{tab:design} summarizes the protocol. A trial is one measured condition. A round contains matched conditions on the same machine. Read requests in a trial share cache, process and device state. We treat rounds as replication units, preserving their pairing in uncertainty estimates.
+
+\begin{table*}[t]
+\centering
+\caption{Experimental stages. Counts exclude initialization and V4 pretesting. V1 includes two policy observations under each delay.}
+\label{tab:design}
+\begin{tabular}{llllrr}
+\toprule
+Stage & Workload & Delay settings (ms) & Concurrency and timing & Conditions & Verified reads\\
+\midrule
+V1 & Random 64 KiB, mixed shapes & 0, 10 & 8 workers, scheduled arrival & 4 & 8,000\\
+V2 & Three boundary-relative shapes, two passes & 0, 10 & 1, service time & 48 & 2,016\\
+V3 & Uniform, Zipf, synthetic Parquet replay & 0, 10 & 1 or 8, service time & 144 & 73,728\\
+V4 primary & Same-node aligned ranges, hot/cold & 0, 4, 10 & 1, service time & 216 & 18,144\\
+V4 secondary & Selected real Parquet-derived pages & 0, 4, 10 & 1, service time & 72 & 6,048\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Experimental Setup}
+\subsection{Single-host testbed and data placement}
+Fig.~\ref{fig:arch} shows the laboratory configuration. A Windows system hosts WSL2 Ubuntu 24.04. The Linux guest reports about 7.6 GiB of RAM and 20 logical CPUs. It runs Hadoop 3.5.0 and Amazon Corretto Java 17. The recorded V4 kernel is 6.6.87.2-microsoft-standard-WSL2. One NameNode and five DataNodes run as separate JVM processes on loopback endpoints. DN5 alone uses a 2 GiB loop-backed ext4 volume mapped through a device-mapper delay target. The other workers use directories on the guest filesystem. This asymmetry persists at all delay settings.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/architecture.pdf}
+\caption{Logical HDFS layout. All six daemons and the benchmark client share a single WSL2 host. DN5 uses a dedicated mapped volume with a read-delay intervention.}
+\label{fig:arch}
+\end{figure}
+
+We wrote identical deterministic pseudo-random 192 MiB files to RF3 and EC directories. The data generator uses a different fixed seed for each 3 MiB stripe. The block size is 128 MiB, and the RS(3,2) policy uses a 1 MiB cell. The EC file occupies one block group, with data indices 0, 1 and 2 on DN3, DN2 and DN5, respectively. The remaining fragments are parity on DN1 and DN4. The RF3 file occupies two blocks; its second block has replicas on DN1, DN3 and DN5. File placement was saved using \texttt{hdfs fsck} before and after the experiments. The initial EC write reported a placement warning, followed by five live fragments in the subsequent placement checks. HDFS also warned that the cluster contains a single rack. The logical configuration does not provide fault-domain isolation. Hadoop reported Java fallback rather than native ISA-L coding.
+
+\subsection{Fault injection and calibration}
+We use the Linux device mapper delay target~\cite{delay} to change DN5's read path while leaving the configured write delay at zero. The mapped volume remains in place across conditions, including zero delay. The delay parameter is reset after each experiment. DN5 remains available during the reads. We introduce no fail-stop event, corruption or background repair task.
+
+Before the HDFS experiments, we calibrated the mapped device with 150 direct 64 KiB reads in each phase of a 0/10/0 ms sequence. The observed medians were 0.031, 15.986 and 0.062 ms, respectively. Direct I/O bypasses the normal page cache for that read. The measured median increase exceeds the nominal setting, so delay values are labels for the intervention, not guaranteed HDFS service times. The backing path and virtualized timer behavior may contribute. The 4 ms dose in V4 did not receive an independent direct-I/O calibration in the recorded experiments.
+
+\subsection{Client and monitoring}
+The Java benchmark uses \texttt{FSDataInputStream.readFully} to retrieve 64 KiB at a specified offset. It verifies the returned bytes against the deterministic reference outside the timed read interval. The V1 generator schedules 100 requests/s using eight workers. It records planned start, actual start and completion. End-to-end latency includes client dispatch waiting. Later experiments time the read itself. V3 has one or eight closed-loop readers and measures logical throughput over the span from first read start to final read completion. Verification and scheduling between reads can contribute to that span. No offered-rate comparison across V3 conditions follows from this design.
+
+A Python monitor records per-process CPU, memory and I/O counters, Linux disk and network statistics, pressure metrics, and Hadoop JVM/DataNode/NameNode JMX data at approximately one-second intervals. V2--V4 also bracket trials with mapped-device counters. V3 records 187 monitor samples. Several trials complete in less than one second. These records describe the system context and do not support per-request CPU or GC correlation. V4 uses additional request-level tracing as described below.
+
+\subsection{V4 cache intervention and route verification}
+The main V4 design crosses three routes (EC, pinned RF3 and default RF3), three configured delays (0, 4 and 10 ms) and two assigned cache preparations. There are 18 conditions per round, randomly permuted in each of 12 rounds. A round selects 84 distinct 64 KiB ranges, four per stripe in stripes 43--63, all on the third EC data cell and inside RF3's second block. The same addresses and order are used for the 18 conditions within a round. A single synchronous reader avoids overlapping requests. One hundred initialization reads per route precede timing.
+
+The pinned RF3 client replaces the entries in its cached replica location array for the selected block with DN5. A separate client preserves default selection. A failed socket-factory approach during setup was discarded because it was incompatible with the Hadoop data transfer implementation. Merely ordering replicas in V2 and V3 was weaker than this intervention. In V4 the actual block file must match DN5 for every pinned RF3 and EC observation. The natural RF3 route is verified separately.
+
+For the cold assignment we synchronize the relevant files and use \texttt{POSIX\_FADV\_DONTNEED}, which advises Linux to release cached data. For the hot assignment we additionally pre-read each selected range from the relevant data files. Before the timed batch, \texttt{mincore} samples all 16 pages of every selected range. We keep all observations in their assigned groups to preserve the randomized intervention comparison. The preparation does not reset all system cache state. In particular, checksum files and backing-store caching have separate behavior.
+
+\subsection{Kernel measurement and audit}
+We install a return probe on the kernel function \texttt{filemap\_get\_read\_batch}, using the type offsets exposed by the guest kernel's BTF data. This function retrieves cached folios for a file mapping~\cite{filemap}. We record device ID, inode, starting page index and the returned folio count. The trace is filtered to the known block-file inodes. Using the monotonic trace clock, we match each request to its first expected-page lookup within its Java start/end interval, allowing a 2 microsecond timestamp tolerance. The expected page index is computed from the local block offset for RF3 or from (\ref{eq:internal}) for EC, divided by 4096.
+
+A zero returned count denotes an empty lookup and a nonzero count denotes a nonempty lookup. This definition applies to the first observed lookup at the requested starting page. Later lookups can occur after readahead or during later-page access. Physical block activity is checked separately. The raw event audit reconstructs each request match, checks that the matched DataNode is unique, verifies event-buffer counts, and verifies the delay table and placement port lists. It matched all 18,144 primary and 6,048 secondary observations. The recorded kprobe profiles reported zero misses. We have not measured the tracing overhead, and these profiles do not prove absence of all observer effects.
+
+\subsection{Access patterns and analysis}
+V2 reads three 64 KiB ranges around the boundary between the second and third EC cells: left (ending at the boundary), crossing (32 KiB on either side), and right (starting at the boundary). It rotates the assignment across 21 stripes and repeats the same addresses in an immediate second pass. Each condition is repeated 12 times with balanced changes in order. V3 samples 512 aligned pages from a 1,008-page window inside the RF3 block. Uniform sampling uses replacement; Zipf weights are proportional to rank$^{-1.2}$ and ranks are randomly assigned to pages. The third trace is obtained by projecting two columns of a synthetic uncompressed four-column Parquet table with 120 row groups and 1,966,080 rows. Recorded byte ranges are converted to 64 KiB pages and cyclically replayed. Six rounds shuffle the policy, pattern and reader-count combinations, with adjacent delay pairs and alternating delay order.
+
+For a descriptive real-data-derived validation, V4 also uses the January 2025 New York City yellow taxi trip data~\cite{tlc}. We read eight columns of its 3,475,226 records using PyArrow 26.0.1 and log 33 byte ranges. We deduplicate intersecting 64 KiB pages in first-seen order, retaining 197 pages that map to DN5's EC cell. Four rounds replay cyclic windows of 84 pages onto the same synthetic HDFS payload. This trace deliberately controls exposure, and its offsets do not retain all production access frequencies, query semantics or decoding cost. The file hash and trace-generation script are preserved.
+
+V4 reports the median of per-trial medians and p95 values. Each p95 is an empirical order statistic based on 84 reads (the 80th sorted value). We refrain from interpreting a population p99 from such short batches. To examine cache-dependent propagation, let $M_{r,p,d,s}$ be the median service time in round $r$, route $p$, delay $d$ and assigned cache state $s$. We estimate
+\begin{equation}
+\begin{split}
+D_{r,p,d}={}&(M_{r,p,d,c}-M_{r,p,0,c})\\
+&-(M_{r,p,d,h}-M_{r,p,0,h}),
+\end{split}
+\label{eq:interaction}
+\end{equation}
+where $c$ and $h$ denote cold and hot assignments. The reported interaction is the median of the round differences. Ten thousand bootstrap resamples of matched rounds provide descriptive percentile intervals. They characterize variation on this host. They do not estimate between-cluster variation or constitute an equivalence test. We report counts exceeding 10 ms because a single quantile may hide the fraction of requests affected.
+
+\section{Results}
+\subsection{V1: intervention feasibility}
+The first pilot completed 8,000 byte-verified reads across the four policy/delay runs. Table~\ref{tab:v1} includes p50, p95 and p99 end-to-end latency. The EC crossing group had a higher baseline p99 than the within-cell group. Under delay both EC p99 values increased. Among 753 EC reads whose planned placement included DN5, the number exceeding 10 ms increased from 9 to 46. Among the remaining 1,247 reads it changed from 11 to 10.
+
+\begin{table*}[t]
+\centering
+\caption{V1 end-to-end latencies in ms, one observation per policy and delay. 1,000 requests per shape in each condition.}
+\label{tab:v1}
+\begin{tabular}{llrrrrrr}\toprule
+Policy & Shape & p50 (0) & p50 (10) & p95 (0) & p95 (10) & p99 (0) & p99 (10)\\
+\midrule
+\input{figures/v1_table.tex}
+\bottomrule\end{tabular}
+\end{table*}
+RF3 produced zero mapped-device reads in the analyzed measurement windows. The observed decrease in its within-cell p99 cannot be attributed to a faster delayed disk. Replica choice and measurement variation remain possible causes. V1 established the functional intervention and suggested that exposure matters. It provides only one paired run, so we use it to motivate V2.
+
+\subsection{V2: boundary geometry and repeated reads}
+All 2,016 V2 requests passed byte verification. Each group has 84 observations per delay setting, across 12 rounds. The device recorded reads during all 48 trials. Table~\ref{tab:v2} reports both passes. On the first pass, the baseline EC crossing median was 1.822 ms compared with 0.681 ms for the right group. Under the configured 10 ms delay these increased to 17.505 and 16.594 ms. The median paired increase was 14.755 ms for crossing reads and 15.413 ms for right reads. Thus an extra healthy fragment did not amplify the added median penalty in this experiment. The left control, which selects data on DN2, had a smaller paired increase of 0.296 ms.
+
+\begin{table*}[t]
+\centering
+\caption{V2 descriptive latency by policy, pass and geometry. Median and p95 are in ms. Positive gives the count of rounds with a positive median delay effect, out of 12.}
+\label{tab:v2}
+\begin{tabular}{lllrrrrr}\toprule
+Policy & Pass & Shape & Median (0) & Median (10) & p95 (0) & p95 (10) & Positive\\
+\midrule
+\input{figures/v2_table.tex}
+\bottomrule\end{tabular}
+\end{table*}
+
+On the second pass, no read in either policy exceeded 10 ms. During these repeated reads, the device remained configured with the same delay. The result is consistent with reuse of recently accessed data, but repetition also changes device and execution state. V2 did not instrument cache lookups and measured disk counters across both passes together. RF3 preferred DN5 through a reordered location array; actual per-request replica selection was not verified. These issues led to the V4 cache intervention and request-level route checks.
+
+\subsection{V3: access pattern and concurrency}
+V3 completed 144 trials and 73,728 verified reads. All 72 matched comparisons showed increasing p95 under delay. Table~\ref{tab:v3} reports median per-trial p95, logical throughput and counts above 10 ms. RF3 was configured to prefer DN5. EC accesses were distributed across the three data fragments, so the two policies have different exposure by construction.
+
+\begin{table*}[t]
+\centering
+\caption{V3 medians across six rounds. Throughput is in MiB/s, p95 in ms. Slow count is the median number of requests exceeding 10 ms under delay, out of 512.}
+\label{tab:v3}
+\begin{tabular}{lllrrrrr}\toprule
+Policy & Pattern & Readers & p95 (0) & p95 (10) & Throughput (0) & Throughput (10) & Slow count\\
+\midrule
+\input{figures/v3_table.tex}
+\bottomrule\end{tabular}
+\end{table*}
+With one EC reader, uniform and Zipf workloads had median planned DN5 exposures of 160.5 and 157.5 reads per 512. Despite similar exposure, their median mapped-device read counts under delay were 123.5 and 51. The number of unique pages was 391.5 and 151, respectively. Fig.~\ref{fig:exposure} compares the three patterns. The lower disk activity with repeated addresses is consistent with caching, but V3 cannot establish the cache mechanism on its own.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/v3_exposure.pdf}
+\caption{V3 EC, one reader, 10 ms setting. Planned DN5 exposure and actual mapper read-operation counts use different units of work. Counts are medians over six rounds.}
+\label{fig:exposure}
+\end{figure}
+For eight EC readers, the delayed Zipf throughput was 251.607 MiB/s compared with 114.927 MiB/s for uniform and 95.939 MiB/s for synthetic Parquet replay. These are closed-loop logical throughputs, including reads served by memory. For the preferred RF3 route, single-reader throughput increased from 4.698 MiB/s under delayed uniform access to 12.030 MiB/s under delayed Zipf access, although both p95 values remained near 20 ms. The distribution of slow requests reveals differences that p95 alone may conceal.
+
+\subsection{V4: validating the intervention and reader route}
+The main factorial experiment completed 216 trials and 18,144 verified reads. A separate 18-trial setup test with 1,512 reads was excluded from the main estimates. Kernel matches identified DN5 for all 6,048 pinned RF3 and 6,048 EC observations. Default RF3 used DN3 for all 6,048 observations, including zero-delay trials. It therefore acts as a naturally unexposed control in this placement.
+
+Of 9,072 hot-assigned requests, all had 16 pages resident at the preparation check and a nonempty first lookup. Of 9,072 cold-assigned requests, 9,070 had zero resident pages and an empty first lookup. Two default RF3 reads had full residency and a nonempty lookup. Both remain in the cold group. Table~\ref{tab:v4} gives the full factorial summary. The delayed cold target routes recorded block-device reads in all 12 repetitions of each condition and the hot target routes recorded none during the timed batches. No mapper reads occurred in the default RF3 route.
+
+\begin{table*}[t]
+\centering
+\caption{Primary V4 data. Each row summarizes 12 trials of 84 reads (1,008 requests). Median and p95 are medians of trial statistics in ms. Hit and miss denote the first requested-page lookup.}
+\label{tab:v4}
+\begin{tabular}{llrrrrrr}\toprule
+Route & Assigned cache & Delay & Median & p95 & Hits & Misses & Over 10 ms\\
+\midrule
+\input{figures/v4_table.tex}
+\bottomrule\end{tabular}
+\end{table*}
+Fig.~\ref{fig:v4} shows that the p95 of cold target reads increases with the configured delay. At 10 ms, the EC median trial p95 increased from 0.642 to 20.019 ms. The pinned RF3 p95 increased from 0.429 to 20.026 ms. All 1,008 cold reads exceeded 10 ms in each target route under that delay. No hot read exceeded 10 ms. The median request latency in the cold target conditions was about 8 ms at the 4 ms setting and about 16 ms at the 10 ms setting. These realized service times should be reported together with the configured dose.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/v4_p95.pdf}
+\caption{Primary V4 p95 by route, cache preparation and injected delay. Each bar represents the median trial p95 across 12 rounds. The horizontal labels within each route give nominal delay in ms.}
+\label{fig:v4}
+\end{figure}
+Table~\ref{tab:effect} summarizes the paired interaction from (\ref{eq:interaction}). All 12 rounds produced positive interactions for both target routes at both nonzero doses. The naturally unexposed RF3 route had interactions near zero at both settings. The closely similar EC and pinned RF3 estimates do not establish statistical equivalence. They support a cache-dependent propagation mechanism shared by the two HDFS paths on this device, under aligned single-cell reads.
+
+\begin{table}[t]
+\centering
+\caption{V4 interaction estimates and descriptive paired-bootstrap intervals, in ms.}
+\label{tab:effect}
+\begin{tabular}{lrrrl}
+\toprule
+Route & Dose & Effect & Positive & 95\% interval\\
+\midrule
+Pinned RF3 & 4 & 7.777 & 12/12 & [7.664, 7.803]\\
+Pinned RF3 & 10 & 15.750 & 12/12 & [15.697, 15.809]\\
+EC & 4 & 7.689 & 12/12 & [7.625, 7.733]\\
+EC & 10 & 15.708 & 12/12 & [15.632, 15.751]\\
+Default RF3 & 4 & -0.007 & 5/12 & [-0.079, 0.0598]\\
+Default RF3 & 10 & -0.019 & 5/12 & [-0.081, 0.027]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Real-data-derived replay: tail behavior of a partly warmed batch}
+The secondary V4 experiment completed 72 trials and 6,048 verified reads. The EC and pinned RF3 clients again accessed DN5 in every measured case; the default RF3 client used DN3. The preparation-time residency of every requested range in the 3,024 cold-assigned reads was zero. During execution, 2,205 first lookups were nonempty and 819 were empty. The pattern is consistent with adjacent requests inducing readahead and cache reuse despite initially cold preparation.
+
+\begin{table*}[t]
+\centering
+\caption{Secondary taxi-derived trace. Each row contains 4 trials and 336 reads. Latency statistics are medians of trial statistics in ms. Hit and miss describe the first requested-page lookup.}
+\label{tab:tlc}
+\begin{tabular}{llrrrrrr}\toprule
+Route & Assigned cache & Delay & Median & p95 & Hits & Misses & Over 10 ms\\
+\midrule
+\input{figures/tlc_table.tex}
+\bottomrule\end{tabular}
+\end{table*}
+Table~\ref{tab:tlc} gives the measured values. The delayed EC cold median was 0.664 ms whereas its median trial p95 was 19.532 ms. The delayed pinned RF3 cold median was 13.757 ms and its corresponding p95 was 17.877 ms. Fig.~\ref{fig:tlc} plots the pooled empirical complementary cumulative distribution for the delayed cold conditions. Pooled distributions are illustrative and do not replace round-level inference.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/tlc_ccdf.pdf}
+\caption{Secondary real-data-derived trace, cold assignment and 10 ms delay. Empirical fraction of pooled requests exceeding the latency on the horizontal axis (336 per route).}
+\label{fig:tlc}
+\end{figure}
+Among cold EC reads under 10 ms delay, all 75 empty-first-lookup requests exceeded 10 ms, as did 76 of 261 nonempty-first-lookup requests (29.1\%). For pinned RF3, all 99 empty requests exceeded 10 ms, alongside 73 of 237 nonempty requests (30.8\%). No default RF3 cold read exceeded 10 ms under that dose. These are directly observed associations. A nonempty first lookup can represent a folio undergoing I/O. Additional pages in a 64 KiB read can also require disk access. We cannot differentiate these explanations with the current tracing point. The observed first-lookup outcome is influenced by preceding accesses, so conditioning on it is not a randomized intervention. The four trace rounds are descriptive and cannot establish general workload performance.
+
+\section{Controlled Comparisons and Sensitivity Analysis}
+\subsection{Exposure, geometry, and cache assignment}
+The experiments provide several mutually informative controls. The V2 left group avoids the selected EC fragment and provides a geometry control. In V4 the default RF3 route avoids DN5, with placement verified both before and after the experiment. Its small delay interaction is consistent with the localized nature of the injected read delay. Pinned RF3 and EC make the delay exposure comparable for the tested aligned ranges. The EC/RF3 comparison here addresses their selected data paths, rather than cluster-wide availability or the advantage of having additional copies.
+
+The zero-delay condition uses the same mapped device as the delayed conditions. This controls for the presence of the loop device and mapping in paired effects, although it does not make DN5 identical to the other workers. Preloaded conditions largely remove foreground data reads to the mapper, as measured by the device counters. The independent cache-residency check and kernel records strengthen the interpretation of the cache-preparation effect. The procedure manipulates cache preparation as a whole, including pre-reading and eviction. Its causal contrast is specific to that intervention. We cannot attribute the entire magnitude solely to one internal page-cache state.
+
+\subsection{Workload and observer effects}
+V3 compares naturally different address-frequency distributions. Those workloads differ both in distinct pages and in access order, and their target-device activity differs. We have not conducted a matched-multiset experiment that changes order alone. The secondary V4 trace offers an additional contrast but intentionally filters to target-dependent reads. Replaying these selected addresses does not preserve the original query's entire access sequence.
+
+The HDFS I/O overhead of the kernel probe and monitoring agent has not been measured with a tracing-disabled matched control. Statistical variation across trials does not account for such systematic overhead. A full page-level trace also risks overwhelming instrumentation at high concurrency. No proposed delay-mitigation algorithm was implemented, and consequently the controls evaluate the empirical methodology. Algorithm ablation and an evaluation under sustained open-loop load remain follow-up work.
+
+\section{Discussion}
+\subsection{Answers to research questions}
+\textbf{RQ1.} The controlled experiment shows that reads requiring the delayed data path incur a substantial latency penalty on this testbed. EC cell-boundary crossing increases baseline service time in V2 but does not necessarily amplify the added median storage penalty. V4 compares pinned RF3 and EC directly at fixed target exposure; their observed cold-read penalties are very similar. Default RF3 selected a different replica under all observed V4 settings. We cannot infer adaptive recovery or a general ordering between storage policies.
+
+\textbf{RQ2.} Manipulating cache preparation changes the propagation of storage delay. At 10 ms, cold EC and pinned RF3 show roughly 15.7 ms additional median service time relative to the corresponding preloaded change. Forced exposure, locality verification and the unexposed control support a causal interpretation of the preparation-by-delay interaction within the measured configuration. A starting-page lookup alone is inadequate for describing whole-request latency when the workload has spatial reuse.
+
+\textbf{RQ3.} V3 finds lower mapped-device activity and higher delayed throughput with Zipf-like reuse. The taxi-derived V4 trace exhibits a low median together with a high p95, and both empty and nonempty first lookups can be slow. Consequently, reporting only a median or a nominal cache-hit ratio may hide important tails. Controlled temporal ordering and tracing of all needed pages would test whether readahead and in-flight I/O explain the result.
+
+\subsection{Implications for HDFS measurement}
+An evaluation of slow-node tolerance should preserve the identity of the requested fragment or selected replica, verify whether a read reaches the affected storage path, and record the cache state and application-visible distribution. In the current setup a nominal disk delay had a much larger measurable effect on evicted pages than on preloaded pages. The observed latency at 4 and 10 ms settings also demonstrates the need to calibrate the actual device response. A deployment-level evaluation should include naturally selected requests as well as controlled target-dependent requests so that reductions in exposure are visible.
+
+\section{Threats to Validity}
+\subsection{Internal validity}
+All processes share a single kernel, physical CPU, memory subsystem and backing storage. DN5 uses additional loop and mapper layers. Other workers do not. The zero-dose control mitigates the fixed path difference for within-route contrasts, while shared-resource interference and timer granularity can still vary. We measured an observable delay intervention on a virtual device. We have not established a physical disk's precise service-time distribution. There are no independently faulted hosts or racks.
+
+The initial experiments influenced the choice of V4 conditions; no preregistration was performed. Random order reduces systematic drift, but residual effects from JIT compilation, readahead state, metadata caching and background activity may remain. Eviction is advisory, and \texttt{mincore} is a snapshot. The preloaded treatment includes explicit I/O outside the timed window. The target path and monitored inodes are known in advance and fixed. A route change outside these inodes would invalidate the matched observation or stop the collector. The V4 audit compares saved placement port lists; this is not a continuous proof of liveness across all internal activity.
+
+\subsection{Construct and statistical validity}
+The instrumentation measures a first lookup at the starting page, with no folio readiness or full-range accounting. We do not report exact per-page hit rates, storage queuing decomposition or causal effects of post-treatment lookup outcomes. The secondary trace deliberately selects aligned offsets exposed to the target. V1 uses scheduled-arrival latency, while V2--V4 use service time. Their quantiles have different meanings and must be interpreted within each experiment. V3's short trials and V4's 84-request groups provide limited upper-tail resolution. The intervals over 12 rounds are conditional on this system; four secondary rounds are particularly sparse. No p99 claim from the V4 experiment is justified.
+
+\subsection{External validity}
+The 192 MiB datasets fit inside guest memory, and the active target range is smaller still. Large datasets and memory pressure may alter readahead, cache residency and queuing. We use a single block group, code policy, fault target and Java codec. No native-code acceleration comparison is available. The experiments cover read-only foreground behavior under a constant read-delay injection, without repairs, simultaneous writes, intermittent faults, rack failures or network bottlenecks. The TLC experiment replays a selected trace from an actual Parquet file onto synthetic content. The complete data processing pipeline was not evaluated. All estimates concern the local testbed. Generalization requires multiple independent deployments and a workload representative of the intended application.
+
+\section{Reproducibility}
+The local artifact includes Java benchmark sources, Python collectors and analysis scripts, shell provisioning, the input trace generators, complete request CSV files, trace logs, device counter snapshots, HDFS location reports and JMX/proc samples. V4 raw data are stored in \texttt{pilot/v4/v4.1pcD} (primary) and \texttt{pilot/v4/v4.B7Mj} (secondary). The setup test \texttt{v4.73qj} is excluded. The audit script matches raw kernel events independently of the analysis summaries. SHA-256 manifests associate files with the working snapshots. Source references include local archived copies where available. A figure-generation script derives numerical tables and plots directly from saved results. The artifact is currently local; a public artifact and a permanently accessible repository identifier remain necessary before publication.
+
+\section{Conclusion}
+We characterized how an injected storage delay propagates through erasure-coded and replicated HDFS foreground reads. In a single-host, five-DataNode testbed, paired range-read experiments and kernel lookup records show that data placement and cache preparation strongly influence the observed latency. At fixed target exposure, cold RF3 and EC reads experienced comparable large latency increases, while preloaded reads maintained short service times. A real-data-derived trace revealed high p95 despite a low EC median, and a substantial fraction of long reads among nonempty first lookups. These observations establish the measured mechanisms and limitations of the current setup. A larger evaluation should trace folio readiness and complete request ranges, calibrate monitoring overhead, vary the active data set and target, and test sustained loads across independent machines.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references/library}
+\end{document}

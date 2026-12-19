@@ -1,0 +1,7 @@
+  batch                                                   4139               0
+  getpages                                                4061               0
+  getret                                                  4061               0
+  wait                                                       0               0
+  waitret                                                    0               0
+  iosched                                                   79               0
+  ioret                                                     79               0

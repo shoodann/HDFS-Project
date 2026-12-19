@@ -1,0 +1,17 @@
+key	url	project_path	sha256_or_status	checked
+hdfs	https://doi.org/10.1109/MSST.2010.5496972	HDFS.pdf	28525bf763d2dfc0bf04c7a3834d2006debc487ccb81792425a51c540a77e675	2026-12-18
+limits	https://www.usenix.org/system/files/login/articles/1908-shvachko.pdf	HDFS_Limits-2.pdf	fd8f662f9893619288839b91e88cef3b9aa5c681cbd483586c0ce2bc9256c1c4	2026-12-18
+pan	https://arxiv.org/abs/2403.15701	CurrentDFS-3.pdf	1ed1ce8b2c89d509ce716d84d2b77abcb8a9b2f436e21ff50a14860c4dc64b70	2026-12-18
+gunawi	https://www.usenix.org/system/files/conference/fast18/fast18-gunawi.pdf	references\gunawi.pdf	6c968e0ac0284a7717e8b2ddf3365607250f9302e1da46affc790463b37c3f57	2026-12-18
+okapi	https://www.usenix.org/system/files/osdi25-athlur.pdf	references\okapi.pdf	65b2a2a30363df5bccfc098329dce1678e6489455b8c41d92a606ea33e2b6e27	2026-12-18
+less	https://www.usenix.org/system/files/fast26-cheng.pdf	references\less.pdf	c35aff0f0f26072ca1fd11042e9341ddf91f617a8cf41077a31287be229a4f9f	2026-12-18
+hubspot	https://product.hubspot.com/blog/hedging-erasure-coded-reads-in-hdfs	references\hubspot.html	eddb4741ef93d3742b4ed804030e159d5ccdfc87f6c4285cc8ca679a8e588867	2026-12-18
+ec	https://hadoop.apache.org/docs/r3.5.0/hadoop-project-dist/hadoop-hdfs/HDFSErasureCoding.html	references\ec.html	6ecf4773406d33675741ccd57816f9a834bdc7a44bd28cd77b13fea8d8a359c6	2026-12-18
+delay	https://docs.kernel.org/6.2/admin-guide/device-mapper/delay.html	references\delay.html	37c1379cfcb50f45f2f48419c5e0f656d7b02cb303725b114ac1ae8305ad64a0	2026-12-18
+price	https://docs.hetzner.com/de/general/infrastructure-and-availability/price-adjustment/	references\price.html	URL_ONLY	2026-12-18
+dong	https://www.usenix.org/system/files/atc25-dong.pdf	references\dong.pdf	ae622417032d8e8d12d835bed040de5bb2a0ec07350e3e7c1493ee41f6a5b729	2026-12-18
+xia	https://www.usenix.org/system/files/conference/fast15/fast15-paper-xia.pdf	references\xia.pdf	81cc50b17eda8942ca7543129b1ff6d69421d7874e2a1c6a226343b5ab45aa46	2026-12-18
+filemap	https://raw.githubusercontent.com/torvalds/linux/v6.6/mm/filemap.c	references\filemap.c	242c5600ca3b554fde48da9d7a9f8130bf423bc890846041ea0eb7052ef2c08d	2026-12-18
+mincore	https://man7.org/linux/man-pages/man2/mincore.2.html	references\mincore.html	d0080cb9eb66e6bc232d0271fd34dabba73ec8fe6c7b95a050b7cf9fe1945c7d	2026-12-18
+survey	https://keyuncheng.github.io/files/publications/tos24ecsurvey.pdf	references\survey.pdf	b79b02bf1a8960f77d10beba070ef34d4b00a02a549293c64ab4bd0d45e4b391	2026-12-18
+tlc	https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-01.parquet	work\tlc-v4.parquet	9af277e4c0d3f9deb30644da822981e1e7df6af58313170fd3aa8a474485488a	2026-12-18

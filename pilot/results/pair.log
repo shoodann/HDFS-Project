@@ -1,0 +1,35 @@
+0 4194304 delay 7:0 0 0 7:0 0 0
+/home/hdfslab/hdfs-lab/run-1797587108
+2026-12-18 12:45:09,983 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-18 12:45:13,040 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-18 12:45:13,403 WARN erasurecode.ErasureCodeNative: ISA-L support is not available in your platform... using builtin-java codec where applicable
+2026-12-18 12:45:13,457 WARN hdfs.DFSOutputStream: Cannot allocate parity block(index=4, policy=RS-3-2-1024k). Exclude nodes=[]. There may not be enough datanodes or racks. You can check if the cluster topology supports the enabled erasure coding policies by running the command 'hdfs ec -verifyClusterSetup'.
+2026-12-18 12:45:14,439 WARN hdfs.DFSOutputStream: Block group <1> failed to write 1 blocks.
+Connecting to namenode via http://127.0.0.1:19001/fsck?ugi=hdfslab&files=1&blocks=1&locations=1&path=%2Fpilot
+2026-12-18 12:45:18,195 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-18 12:45:39,544 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-18 12:45:40,496 WARN erasurecode.ErasureCodeNative: ISA-L support is not available in your platform... using builtin-java codec where applicable
+policy,shape,n,failed,p50_ms,p95_ms,p99_ms,service_p99_ms,queue_p99_ms
+rf,within,1000,0,0.816,2.154,9.31,4.758,3.104
+rf,cross,1000,0,0.813,2.009,5.389,3.889,2.012
+ec,within,1000,0,0.96,2.073,5.343,2.701,2.103
+ec,cross,1000,0,1.68,3.599,13.841,11.631,1.625
+
+Aligned windows 42
+0 4194304 delay 7:0 0 10 7:0 0 0
+/home/hdfslab/hdfs-lab/run-1797587162
+2026-12-18 12:46:04,289 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-18 12:46:06,534 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-18 12:46:07,458 WARN erasurecode.ErasureCodeNative: ISA-L support is not available in your platform... using builtin-java codec where applicable
+Connecting to namenode via http://127.0.0.1:19001/fsck?ugi=hdfslab&files=1&blocks=1&locations=1&path=%2Fpilot
+2026-12-18 12:46:10,030 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-18 12:46:31,371 WARN util.NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-18 12:46:32,192 WARN erasurecode.ErasureCodeNative: ISA-L support is not available in your platform... using builtin-java codec where applicable
+policy,shape,n,failed,p50_ms,p95_ms,p99_ms,service_p99_ms,queue_p99_ms
+rf,within,1000,0,0.821,1.866,4.02,2.807,0.537
+rf,cross,1000,0,0.841,1.821,6.729,2.493,1.653
+ec,within,1000,0,0.989,1.848,17.367,17.12,0.481
+ec,cross,1000,0,1.552,4.086,20.153,19.789,2.594
+
+Aligned windows 42
+0 4194304 delay 7:0 0 0 7:0 0 0

@@ -1,0 +1,15 @@
+DN1
+/dev/mapper/hdfs_pilot_dn1 ext4   rw,relatime
+0 4194304 delay 7:0 0 0 7:0 0 0
+DN2
+/dev/mapper/hdfs_pilot_dn2 ext4   rw,relatime
+0 4194304 delay 7:1 0 0 7:1 0 0
+DN3
+/dev/mapper/hdfs_pilot_dn3 ext4   rw,relatime
+0 4194304 delay 7:2 0 0 7:2 0 0
+DN4
+/dev/mapper/hdfs_pilot_dn4 ext4   rw,relatime
+0 4194304 delay 7:3 0 0 7:3 0 0
+DN5
+/dev/mapper/hdfs_pilot_dn5 ext4   rw,relatime
+0 4194304 delay 7:4 0 0 7:4 0 0

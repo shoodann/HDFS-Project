@@ -1,0 +1,10 @@
+delay            v1.3.0
+verity           v1.9.0
+striped          v1.6.0
+linear           v1.4.0
+error            v1.6.0
+work/h.tgz: OK
+Live datanodes (5):
+Erasure coding policy RS-3-2-1024k is enabled
+Warning: The cluster setup does not support EC policy RS-3-2-1024k. Reason: 3 racks are required for the erasure coding policies: RS-3-2-1024k. The number of racks is only 1.
+Set RS-3-2-1024k erasure coding policy on /pilot/ec

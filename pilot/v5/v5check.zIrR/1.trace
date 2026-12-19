@@ -1,0 +1,54 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 42/42   #P:20
+#
+#                                _-----=> irqs-off/BH-disabled
+#                               / _----=> need-resched
+#                              | / _---=> hardirq/softirq
+#                              || / _--=> preempt-depth
+#                              ||| / _-=> migrate-disable
+#                              |||| /     delay
+#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION
+#              | |         |   |||||     |         |
+         python3-8281    [012] .....  2302.260593: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=23 pos=0 count=65536
+         python3-8281    [012] .....  2302.260603: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=23 idx=0 nr=0 i0=92 f0=0xffffa0c5befdd6b0 i1=273243823139009 f1=0xf8938b001f0f i2=18446744069414585663 f2=0xffffa0c52e398000 i3=0 f3=0x80ffffa0c4e16445 i4=0 f4=0x163d i5=0 f5=0xffffbf58449bbcf0 i6=18446744069414585663 f6=0xffffa0c4c1f3ba80 i7=0 f7=0x0 i8=18446672984632835208 f8=0xffffffffad051828 i9=17740223780170498032 f9=0xccc35d5d415c415b i10=13181557619891871941 f10=0x0 i11=10416984888683040768 f11=0x5c415bfffffefce9 i12=0 f12=0x0 i13=118731 f13=0x100000000a0008 i14=0 f14=0x0
+         python3-8281    [012] .....  2302.260625: block_bio_queue: 254,0 RA 360448 + 256 [python3]
+         python3-8281    [012] .....  2302.260634: batch: (filemap_get_pages+0x118/0x660 <- filemap_get_read_batch) dev=266338304 ino=23 idx=0 nr=1 i0=0 f0=0x10000000020021 i1=273243823139009 f1=0xf8938b001f0f i2=18446744069414585663 f2=0xffffa0c52e398000 i3=0 f3=0x80ffffa0c4e16445 i4=0 f4=0x163d i5=0 f5=0xffffbf58449bbcf0 i6=18446744069414585663 f6=0xffffa0c4c1f3ba80 i7=0 f7=0x0 i8=18446672984632835208 f8=0xffffffffad051828 i9=17740223780170498032 f9=0xccc35d5d415c415b i10=13181557619891871941 f10=0x0 i11=10416984888683040768 f11=0x5c415bfffffefce9 i12=0 f12=0x0 i13=118731 f13=0x100000000a0028 i14=0 f14=0x0
+   kworker/u40:2-117     [013] .....  2302.276177: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276182: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276184: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276186: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276188: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276191: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276192: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276194: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276196: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276199: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276201: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276202: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276205: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276206: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276208: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276210: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276212: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276214: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276216: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276218: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276220: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276222: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276224: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276226: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276228: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276229: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276231: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276233: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276235: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276237: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276239: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+   kworker/u40:2-117     [013] .....  2302.276241: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+    ksoftirqd/13-97      [013] ..s..  2302.276248: block_bio_complete: 254,0 RA 360448 + 256 [0]
+         python3-8281    [012] .....  2302.276314: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=23 idx=0 nr=15 i0=0 f0=0x10000000020028 i1=1 f1=0x10000000020028 i2=2 f2=0x10000000020028 i3=3 f3=0x10000000020028 i4=4 f4=0x10000000020028 i5=5 f5=0x10000000020028 i6=6 f6=0x10000000020028 i7=7 f7=0x10000000020028 i8=8 f8=0x10000000020028 i9=9 f9=0x10000000020028 i10=10 f10=0x10000000020028 i11=11 f11=0x10000000020028 i12=12 f12=0x10000000020028 i13=13 f13=0x10000000020028 i14=14 f14=0x10000000020028
+         python3-8281    [012] .....  2302.276314: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
+         python3-8281    [012] .....  2302.276348: getpages: (filemap_get_pages+0x0/0x660) dev=266338304 ino=23 pos=61440 count=4096
+         python3-8281    [012] .....  2302.276349: batch: (filemap_get_pages+0xaa/0x660 <- filemap_get_read_batch) dev=266338304 ino=23 idx=15 nr=1 i0=15 f0=0x10000000020028 i1=1 f1=0x1000000002002c i2=2 f2=0x1000000002002c i3=3 f3=0x1000000002002c i4=4 f4=0x1000000002002c i5=5 f5=0x1000000002002c i6=6 f6=0x1000000002002c i7=7 f7=0x1000000002002c i8=8 f8=0x1000000002002c i9=9 f9=0x1000000002002c i10=10 f10=0x1000000002002c i11=11 f11=0x1000000002002c i12=12 f12=0x1000000002002c i13=13 f13=0x1000000002002c i14=14 f14=0x1000000002002c
+         python3-8281    [012] .....  2302.276350: getret: (filemap_read+0xed/0x3a0 <- filemap_get_pages) ret=0
